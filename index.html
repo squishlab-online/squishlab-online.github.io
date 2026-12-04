@@ -5216,7 +5216,7 @@ const SL_TRANSLATIONS = {"12月10日新品上架。":"New arrivals on December 1
  const sections=[...document.querySelectorAll("main#top > section, body > section.sl-tab-page")];
  const byId=id=>document.getElementById(id);
  const groups={
-   home:[...main.querySelectorAll(":scope > .hero.page-intro, :scope > .sl-launch-feature"), byId("sl-feature-discovery")],
+   home:[byId("top")?.querySelector(":scope > .sl-home-white-logo-hero"), ...main.querySelectorAll(":scope > .hero.page-intro, :scope > .sl-launch-feature"), byId("sl-feature-discovery")],
    products:[byId("shop")],
    brand:[
      byId("brand-orbit"),
