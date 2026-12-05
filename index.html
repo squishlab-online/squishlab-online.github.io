@@ -1942,31 +1942,53 @@ function updateCount(){$("#bag-count").textContent=cart.reduce((s,x)=>s+x.qty,0)
 function renderProducts(){
  const q=$("#product-search").value.trim().toLowerCase();
  const priceMode=$("#sl-price-filter")?.value||"all",sortMode=$("#sl-product-sort")?.value||"default";
- let items=[...(DATA.products[category]||[])];
- items=items.filter(([name,price])=>name.toLowerCase().includes(q));
- if(priceMode==="under3")items=items.filter(([,price])=>price<3);
- if(priceMode==="3to6")items=items.filter(([,price])=>price>=3&&price<=6);
- if(priceMode==="over6")items=items.filter(([,price])=>price>6);
- if(sortMode==="low")items.sort((a,b)=>a[1]-b[1]);
- if(sortMode==="high")items.sort((a,b)=>b[1]-a[1]);
- if(sortMode==="name")items.sort((a,b)=>a[0].localeCompare(b[0],"zh-Hant"));
- $("#products").replaceChildren();
- items.forEach(([name,price])=>{
-  const card=document.createElement("article");card.className="product";
-  const frame=document.createElement("div");frame.className="product-image";
-  if(DATA.photos[name]){const im=document.createElement("img");im.src=DATA.photos[name];im.alt=name;im.loading="lazy";frame.append(im)}
-  else{const no=document.createElement("span");no.className="no-photo";no.innerHTML="<strong>SQUISH LAB</strong><span>PRODUCT PHOTOGRAPH</span><small>實際商品照片準備中</small>";frame.append(no)}
-  const meta=document.createElement("div");meta.className="product-meta";meta.textContent=category==="premium"?"PREMIUM COLLECTION":category==="intermediate"?"INTERMEDIATE COLLECTION":"ESSENTIAL COLLECTION";
-  const title=document.createElement("div");title.className="product-name";title.textContent=name;
-  const desc=document.createElement("p");desc.className="product-description";desc.textContent="手工製作的小小作品。實際外觀與細節以當批作品為準。";
-  const colorNeeds={"脆皮棉花糖":2,"脆皮大餅":1,"脆皮圓球":1,"脆皮大餅（一套三個）":3,"脆皮小球（一袋三個）":3,"脆皮超薄片（6片裝）":6};
-  const colorRow=document.createElement("button");colorRow.type="button";colorRow.className="product-colors";
-  if(colorNeeds[name]){colorRow.setAttribute("aria-label","選擇商品顏色");colorRow.innerHTML='<span class="swatches"><i></i><i></i><i></i><i></i></span><span>可選顏色 · '+colorNeeds[name]+' 個</span>';colorRow.addEventListener("click",()=>{slRememberViewed(name,price,category);openSpec(name,price,category)})}else{colorRow.hidden=true}
-  const p=document.createElement("b");p.className="price";p.textContent=money(price);
-  const actions=document.createElement("div");actions.className="product-actions";
-  const view=document.createElement("button");view.className="product-view";view.textContent="查看商品";view.addEventListener("click",()=>{slRememberViewed(name,price,category);openSpec(name,price,category)});
-  const add=document.createElement("button");add.className="add";add.textContent="加入購物袋 ＋";add.addEventListener("click",()=>{slRememberViewed(name,price,category);openSpec(name,price,category)});
-  actions.append(view,add);card.append(frame,colorRow,meta,title,desc,p,actions);$("#products").append(card);
+ const levels=[
+  ["premium","高級系列","PREMIUM COLLECTION","#D4E0D4"],
+  ["intermediate","中階系列","INTERMEDIATE COLLECTION","#E6EDE6"],
+  ["basic","基礎系列","ESSENTIAL COLLECTION","#F1F5F0"]
+ ];
+ const root=$("#products");root.replaceChildren();
+ levels.forEach(([level,label,eyebrow,tint],idx)=>{
+  let items=[...(DATA.products[level]||[])];
+  items=items.filter(([name,price])=>name.toLowerCase().includes(q));
+  if(priceMode==="under3")items=items.filter(([,price])=>price<3);
+  if(priceMode==="3to6")items=items.filter(([,price])=>price>=3&&price<=6);
+  if(priceMode==="over6")items=items.filter(([,price])=>price>6);
+  if(sortMode==="low")items.sort((a,b)=>a[1]-b[1]);
+  if(sortMode==="high")items.sort((a,b)=>b[1]-a[1]);
+  if(sortMode==="name")items.sort((a,b)=>a[0].localeCompare(b[0],"zh-Hant"));
+  const group=document.createElement("section");group.className="sl-product-series";group.dataset.series=level;
+  const head=document.createElement("div");head.className="sl-series-heading";
+  const copy=document.createElement("div");const over=document.createElement("div");over.className="eyebrow";over.textContent=eyebrow;
+  const title=document.createElement("h3");title.textContent=label;copy.append(over,title);
+  const controls=document.createElement("div");controls.className="sl-series-controls";
+  const prev=document.createElement("button");prev.type="button";prev.setAttribute("aria-label","向左瀏覽"+label);prev.textContent="‹";
+  const next=document.createElement("button");next.type="button";next.setAttribute("aria-label","向右瀏覽"+label);next.textContent="›";
+  controls.append(prev,next);head.append(copy,controls);
+  const track=document.createElement("div");track.className="sl-product-track";track.setAttribute("aria-label",label+"商品橫向輪播");track.tabIndex=0;
+  items.forEach(([name,price],i)=>{
+   const card=document.createElement("article");card.className="product sl-product-card";
+   const frame=document.createElement("div");frame.className="product-image";
+   frame.style.setProperty("--product-tint",tint);
+   if(DATA.photos[name]){const im=document.createElement("img");im.src=DATA.photos[name];im.alt=name;im.loading="lazy";frame.append(im)}
+   else{const no=document.createElement("span");no.className="no-photo";no.innerHTML="<strong>SQUISH LAB</strong><span>PRODUCT PHOTOGRAPH</span><small>實際商品照片準備中</small>";frame.append(no)}
+   const colorNeeds={"脆皮棉花糖":2,"脆皮大餅":1,"脆皮圓球":1,"脆皮大餅（一套三個）":3,"脆皮小球（一袋三個）":3,"脆皮超薄片（6片裝）":6};
+   const colorRow=document.createElement("button");colorRow.type="button";colorRow.className="product-colors";
+   if(colorNeeds[name]){colorRow.setAttribute("aria-label","選擇商品顏色");colorRow.innerHTML='<span class="swatches"><i></i><i></i><i></i><i></i></span><span>可選顏色 · '+colorNeeds[name]+' 個</span>';colorRow.addEventListener("click",()=>{slRememberViewed(name,price,level);openSpec(name,price,level)})}else colorRow.hidden=true;
+   const meta=document.createElement("div");meta.className="product-meta";meta.textContent=eyebrow;
+   const title=document.createElement("div");title.className="product-name";title.textContent=name;
+   const desc=document.createElement("p");desc.className="product-description";desc.textContent="手工製作的小小作品。實際外觀與細節以當批作品為準。";
+   const p=document.createElement("b");p.className="price";p.textContent=money(price);
+   const actions=document.createElement("div");actions.className="product-actions";
+   const view=document.createElement("button");view.className="product-view";view.textContent="查看商品";view.addEventListener("click",()=>{slRememberViewed(name,price,level);openSpec(name,price,level)});
+   const add=document.createElement("button");add.className="add";add.textContent="加入購物袋 ＋";add.addEventListener("click",()=>{slRememberViewed(name,price,level);openSpec(name,price,level)});
+   actions.append(view,add);card.append(frame,colorRow,meta,title,desc,p,actions);track.append(card);
+  });
+  if(!items.length){const empty=document.createElement("p");empty.className="sl-series-empty";empty.textContent="沒有符合條件的商品。";track.append(empty)}
+  const step=()=>Math.max(240,track.clientWidth*.82);
+  prev.addEventListener("click",()=>track.scrollBy({left:-step(),behavior:"smooth"}));
+  next.addEventListener("click",()=>track.scrollBy({left:step(),behavior:"smooth"}));
+  group.append(head,track);root.append(group);
  });
 }
 
@@ -2286,18 +2308,15 @@ initCanvas();renderProducts();renderCart();setStep(1);const pendingId=localStora
  }
 })();
 </script><script id="sl-restored-feature-jump">
-(()=>{
- const go=(id)=>{
-  if(typeof window.slNavigate==="function")window.slNavigate("brand");
-  setTimeout(()=>{
-   const target=document.getElementById(id);
-   if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
-  },120);
- };
+(()=> {
  document.querySelectorAll("[data-feature-jump]").forEach(a=>{
-  a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.featureJump)});
+  a.addEventListener("click",e=>{
+   const target=document.getElementById(a.dataset.featureJump);
+   if(!target)return;
+   e.preventDefault();
+   target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  });
  });
- document.getElementById("sl-open-studio")?.addEventListener("click",()=>go("sl-feature-hub"));
 })();
 </script><script id="sl-restored-feature-motion">
 (()=>{
@@ -2763,6 +2782,88 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--sl-header-height,76px)
 })();
 </script>
 
+
+<style id="sl-final-layout-repair">
+/* Stable, responsive studio entrance grid */
+.sl-feature-hub .sl-hub-grid,
+.sl-feature-hub .sl-feature-grid,
+.sl-feature-hub .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.sl-feature-hub a,.sl-feature-hub button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.sl-feature-hub .sl-hub-card,.sl-feature-hub .sl-feature-card{min-width:0;height:100%;box-sizing:border-box}
+.sl-feature-hub .sl-hub-grid>* ,.sl-feature-hub .sl-feature-grid>* ,.sl-feature-hub .feature-grid>*{width:auto!important;min-width:0!important}
+.sl-feature-hub{scroll-margin-top:100px}
+#shop,#sl-drop,#sl-archive,#sl-journal,#sl-care,#sl-community,#sl-custom,#sl-membership{scroll-margin-top:108px}
+/* Three independent Apple-style horizontal product collections */
+#products{display:block!important;min-width:0;overflow:visible}
+.catalog-controls .tabs,.sl-carousel-tools{display:none!important}
+.sl-product-series{--series-tint:#E6EDE6;margin:48px 0 64px;min-width:0}
+.sl-series-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 22px}
+.sl-series-heading h3{margin:7px 0 0;font-family:var(--sf-display,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang TC",sans-serif);font-size:clamp(27px,4vw,40px);font-weight:600;letter-spacing:-.035em;color:#26372b}
+.sl-series-controls{display:flex;gap:10px;flex:none}
+.sl-series-controls button{width:42px;height:42px;border:0;border-radius:50%;background:rgba(113,139,115,.16);color:#435D47;font-size:28px;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+.sl-series-controls button:active{transform:scale(.94)}
+.sl-product-track{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;padding:2px 4px 22px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:rgba(67,93,71,.35) transparent}
+.sl-product-track::-webkit-scrollbar{height:5px}
+.sl-product-track::-webkit-scrollbar-thumb{background:rgba(67,93,71,.28);border-radius:10px}
+.sl-product-card{flex:0 0 clamp(270px,34vw,390px);width:clamp(270px,34vw,390px);min-width:0;scroll-snap-align:start;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;padding:14px 14px 20px;border:1px solid rgba(67,93,71,.13);border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.96),var(--series-tint,#E6EDE6));box-shadow:0 12px 34px rgba(41,65,46,.07);overflow:hidden}
+.sl-product-card .product-image{width:100%;aspect-ratio:1/1;min-height:0;height:auto;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#F1F5F0,#D4E0D4)}
+.sl-product-card .product-image img{display:block;width:100%;height:100%;object-fit:contain}
+.sl-product-card .no-photo{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.8),transparent 38%),linear-gradient(140deg,#E6EDE6,#A8BDA8);color:#435D47;padding:20px;box-sizing:border-box}
+.sl-product-card .no-photo strong{font:600 18px var(--sf-display,-apple-system,sans-serif);letter-spacing:.14em}
+.sl-product-card .no-photo span{font:500 10px var(--sf-mono,ui-monospace,monospace);letter-spacing:.16em}
+.sl-product-card .no-photo small{font:400 13px var(--sf-text,-apple-system,sans-serif);color:#435D47}
+.sl-product-card .product-colors{align-self:flex-start;margin:16px 0 8px;min-height:32px}
+.sl-product-card .product-meta{margin:12px 4px 6px;color:#526b55;font-size:11px;letter-spacing:.15em;font-weight:500}
+.sl-product-card .product-name{margin:0 4px;color:#24352a;font-family:var(--sf-display,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang TC",sans-serif);font-size:clamp(21px,2.2vw,27px);font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.sl-product-card .product-description{margin:12px 4px 18px;color:#46584a;font-size:15px;line-height:1.65}
+.sl-product-card .price{margin:auto 4px 18px;padding-top:4px;color:#435D47;font-family:var(--sf-text,-apple-system,sans-serif);font-size:24px;font-weight:600}
+.sl-product-card .product-actions{display:grid;grid-template-columns:1fr;gap:10px;margin:0 4px}
+.sl-product-card .product-actions button{width:100%;min-height:48px;border-radius:999px}
+.sl-series-empty{padding:28px;color:#435D47}
+@media(max-width:640px){
+ .sl-feature-hub .sl-hub-grid,.sl-feature-hub .sl-feature-grid,.sl-feature-hub .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .sl-product-series{margin:36px 0 48px}
+ .sl-series-heading{margin-bottom:16px}
+ .sl-series-heading h3{font-size:28px}
+ .sl-product-track{gap:14px;padding:0 2px 18px}
+ .sl-product-card{flex-basis:82%;width:82%;max-width:360px;padding:11px 11px 16px;border-radius:25px}
+ .sl-product-card .product-image{border-radius:19px;aspect-ratio:1/1}
+ .sl-product-card .product-name{font-size:22px}
+ .sl-product-card .product-description{font-size:14px;line-height:1.6}
+ .sl-product-card .price{font-size:22px}
+ .sl-series-controls button{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){.sl-product-track{scroll-behavior:auto}.sl-series-controls button{transition:none}}
+</style>
+
+
+<script id="sl-studio-entry-interactions">
+(()=>{
+ const btn=document.getElementById("sl-open-studio");
+ if(btn)btn.addEventListener("click",()=>{
+  const target=document.getElementById("sl-feature-hub");
+  if(target){target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});target.classList.add("sl-entry-pulse");setTimeout(()=>target.classList.remove("sl-entry-pulse"),850)}
+ });
+ document.querySelectorAll(".sl-feature-hub a[href^='#']").forEach(a=>{
+  a.addEventListener("click",e=>{
+   const id=a.getAttribute("href").slice(1),target=document.getElementById(id);
+   if(!target)return;
+   e.preventDefault();
+   target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+   target.classList.add("sl-entry-pulse");setTimeout(()=>target.classList.remove("sl-entry-pulse"),850);
+  });
+ });
+})();
+</script>
+
+<style id="sl-studio-nav-grid-fix">
+.sl-feature-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;min-width:0}
+.sl-feature-nav>a{display:flex;min-width:0;min-height:148px;box-sizing:border-box;align-items:flex-end;justify-content:space-between;gap:8px;padding:22px 20px!important;border:1px solid rgba(255,255,255,.72)!important;border-radius:26px!important;background:rgba(230,237,230,.58)!important;color:#24372a!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);font-weight:600;line-height:1.35;overflow-wrap:anywhere;transition:transform .25s,background .25s,box-shadow .25s}
+.sl-feature-nav>a:active{transform:scale(.985);background:rgba(241,245,240,.78)!important;box-shadow:0 8px 26px rgba(20,45,28,.12)}
+@media(max-width:640px){.sl-feature-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}.sl-feature-nav>a{min-height:132px;padding:17px 15px!important;border-radius:22px!important}}
+.sl-entry-pulse{scroll-margin-top:108px}
+@media(prefers-reduced-motion:reduce){.sl-feature-nav>a{transition:none}}
+</style>
 </body></html>
 <style id="sl-final-contrast-system">
 /* SQUISH LAB — final readable contrast pass. Every surface gets a deliberate text tone. */
