@@ -1781,6 +1781,97 @@ section.home-brand-poster {
  #shop .sl-product-track{grid-auto-columns:minmax(0, 84vw);gap:12px}
 }
 </style>
+<style id="sl-repair-from-uploaded-base">
+/* SQUISH LAB — focused repair based on the user's 13 Dec source file */
+.sl-app-page{display:none!important;min-width:0;width:100%}
+.sl-app-page.is-active{display:block!important}
+.sl-app-page.is-leaving{display:none!important}
+.sl-app-page.is-entering{animation:slRepairEnter .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes slRepairEnter{from{opacity:0;transform:translateY(10px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.sl-app-page.is-entering{animation:none}}
+/* Remove duplicate homepage navigation/community panels; the complete studio hub lives in Brand. */
+#sl-page-home #sl-feature-discovery,
+#sl-page-home #sl-home-community-launch{display:none!important}
+/* The hub is a brand destination, not a second long homepage. */
+#sl-page-brand #sl-feature-hub{display:block!important;visibility:visible!important;opacity:1!important}
+#sl-page-brand #brand{margin-bottom:30px}
+/* A clear, compact catalog: visible category tabs + search/filter + stable two-column cards. */
+#shop .catalog-controls{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important;align-items:center!important}
+#shop .catalog-controls .tabs{display:flex!important;grid-column:1/-1;flex-wrap:nowrap!important;gap:7px!important;width:100%}
+#shop .catalog-controls .tabs [data-cat]{flex:1 1 0!important;min-width:0!important;padding:10px 8px!important;border-radius:999px!important;font-size:11px!important;white-space:nowrap}
+#shop .catalog-controls .search{grid-column:1/-1;width:100%!important;min-width:0!important}
+#shop .catalog-controls .sl-tool-select{display:flex!important;align-items:center;gap:7px;min-width:0;font-size:11px;color:#435D47}
+#shop .catalog-controls .sl-tool-select select{width:100%;min-width:0;max-width:100%;padding:10px 8px;border:1px solid rgba(67,93,71,.2);border-radius:999px;background:#fff;color:#263D2C;font-size:11px}
+#shop .sl-carousel-tools{display:none!important}
+#shop #products{display:block!important;width:100%!important;min-width:0!important;overflow:visible!important}
+#shop #products>.sl-product-series{display:block!important;width:100%!important;min-width:0!important;margin:28px 0 38px!important}
+#shop .sl-series-heading{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:12px!important;margin:0 0 14px!important}
+#shop .sl-series-heading h3{font-size:clamp(21px,3vw,27px)!important;line-height:1.2!important;font-weight:500!important;color:#263D2C!important}
+#shop .sl-product-track{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;grid-auto-columns:unset!important;
+ gap:12px!important;width:100%!important;max-width:100%!important;
+ overflow:visible!important;padding:4px 0 12px!important;
+ scroll-snap-type:none!important;
+}
+#shop .sl-product-track>.sl-product-card{
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ min-height:0!important;flex:none!important;padding:9px!important;
+ border-radius:16px!important;background:#fff!important;
+ border:1px solid rgba(67,93,71,.16)!important;
+ box-shadow:0 7px 22px rgba(38,61,44,.055)!important;
+}
+#shop .sl-product-card .product-image{
+ width:100%!important;aspect-ratio:1/1!important;height:auto!important;
+ min-height:0!important;margin:0 0 10px!important;border-radius:12px!important;
+ background:#F1F5F0!important;overflow:hidden!important;
+}
+#shop .sl-product-card .product-image img{width:100%!important;height:100%!important;object-fit:contain!important;padding:8px!important}
+#shop .sl-product-card .product-meta{margin:2px 2px 5px!important;font-size:9px!important;letter-spacing:.08em!important}
+#shop .sl-product-card .product-name{margin:0 2px!important;font-size:13.5px!important;font-weight:500!important;line-height:1.35!important;letter-spacing:.01em!important;overflow-wrap:anywhere}
+#shop .sl-product-card .product-description{margin:7px 2px 8px!important;font-size:10.5px!important;line-height:1.5!important;min-height:0!important}
+#shop .sl-product-card .product-colors{width:auto!important;margin:6px 2px!important;min-height:24px!important;font-size:10px!important}
+#shop .sl-product-card .price{margin:8px 2px 10px!important;padding:0!important;font-size:14px!important;font-weight:600!important}
+#shop .sl-product-card .product-actions{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;margin:0 2px!important}
+#shop .sl-product-card .product-actions button{width:100%!important;min-height:36px!important;padding:9px 8px!important;font-size:10px!important;border-radius:999px!important}
+#shop .sl-series-empty{grid-column:1/-1!important}
+#shop .catalog-intro{padding:23px!important;border-radius:22px!important;margin-bottom:20px!important}
+#shop .catalog-intro h3{font-size:27px!important;line-height:1.2!important}
+#shop .catalog-intro p{font-size:12px!important;line-height:1.75!important}
+/* Rebalance the studio hub: smaller cards, stronger contrast, no oversized blank tiles. */
+#sl-feature-hub{padding:28px 0 100px!important;background:transparent!important}
+#sl-feature-hub .sl-feature-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#sl-feature-hub .sl-feature-nav>a{min-height:112px!important;padding:16px!important;border-radius:18px!important;background:rgba(230,237,230,.72)!important;border:1px solid rgba(67,93,71,.2)!important;color:#263D2C!important}
+#sl-feature-hub .sl-feature-nav>a :is(span,small,strong,b){color:#263D2C!important;opacity:1!important}
+#sl-feature-hub .sl-feature-block{border-radius:22px!important;margin:24px 0!important;padding:22px!important}
+#sl-feature-hub .sl-feature-block :is(h1,h2,h3,h4){color:#263D2C!important;opacity:1!important}
+#sl-feature-hub .sl-feature-block :is(p,li,small,label,span){color:#435D47!important;opacity:1!important}
+#sl-feature-hub .sl-journal-grid,#sl-feature-hub .sl-care-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#sl-feature-hub .sl-journal-grid article,#sl-feature-hub .sl-care-grid article{min-width:0!important;padding:16px!important;border-radius:16px!important;background:#FAFBF8!important;border:1px solid rgba(67,93,71,.16)!important}
+#sl-feature-hub .sl-journal-grid article :is(h3,h4,p,span,small),#sl-feature-hub .sl-care-grid article :is(h3,h4,p,span,small){color:#354D39!important;opacity:1!important}
+#sl-feature-hub :is(input,textarea,select){color:#263D2C!important;background:#fff!important}
+#sl-feature-hub :is(input,textarea)::placeholder{color:#718174!important;opacity:1!important}
+#sl-feature-hub .sl-feature-form,#sl-feature-hub .sl-custom-request{background:#FAFBF8!important;color:#263D2C!important;border-color:rgba(67,93,71,.2)!important}
+#sl-feature-hub .sl-feature-form :is(label,p,small),#sl-feature-hub .sl-custom-request :is(label,p,small){color:#435D47!important;opacity:1!important}
+/* Bottom dock respects safe area and leaves enough room after the last content. */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+.bottom-nav{bottom:calc(9px + env(safe-area-inset-bottom))!important;z-index:80!important}
+main{padding-bottom:24px}
+.footer{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}
+@media(max-width:760px){
+ #shop .catalog-controls{grid-template-columns:1fr 1fr!important;gap:9px!important}
+ #shop .catalog-controls .tabs [data-cat]{font-size:10px!important;padding:10px 5px!important}
+ #shop .sl-product-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #shop .sl-product-card{padding:8px!important;border-radius:14px!important}
+ #shop .sl-product-card .product-image{border-radius:10px!important}
+ #shop .sl-product-card .product-name{font-size:13px!important}
+ #shop .sl-product-card .product-description{font-size:10px!important}
+ #shop .sl-product-card .product-actions button{font-size:9.5px!important;min-height:34px!important}
+ #sl-feature-hub .sl-feature-block{padding:17px!important}
+ #sl-feature-hub .sl-feature-nav>a{min-height:104px!important;padding:13px!important}
+ #sl-feature-hub .sl-journal-grid,#sl-feature-hub .sl-care-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="shell topbar-inner">
@@ -1853,46 +1944,26 @@ section.home-brand-poster {
 </form></div></section>
 <section class="shell section" id="tracking"><div class="section-head"><div><div class="eyebrow">ORDER STATUS</div><h2>訂單查詢</h2></div><p>輸入訂單編號，查看最新處理進度與下一步資訊。</p></div><div class="panel"><form id="tracking-form"><div class="field"><label for="order-id">SQUISH LAB 訂單編號</label><input autocomplete="off" id="order-id" placeholder="SL-YYYYMMDD-XXXXXX" required=""/></div><button class="btn primary" type="submit">查詢訂單 →</button></form><div aria-live="polite" class="status" id="tracking-result"></div></div></section>
 <section class="shell section" id="guide"><div class="section-head"><div><div class="eyebrow">BEFORE YOU ORDER</div><h2>購買須知</h2></div><p>下單前，請先閱讀以下商品與訂購資訊。</p></div>
-<div aria-label="SQUISH LAB 優惠資訊" class="sl-offer-carousel">
-<div class="sl-offer-carousel-head">
-<div><div class="sl-offer-eyebrow">SQUISH LAB / MEMBER OFFERS</div><h3>為每一次選購，<br/>多一點心意。</h3></div>
-<div class="sl-offer-controls">
-<button aria-label="上一張優惠" class="sl-offer-arrow" data-offer-prev="" type="button">‹</button>
-<button aria-label="下一張優惠" class="sl-offer-arrow" data-offer-next="" type="button">›</button>
-</div>
-</div>
-<div class="sl-offer-track" id="sl-offer-track" tabindex="0">
-<article class="sl-offer-card sl-offer-gift">
+
+<section class="sl-apple-card-section"><div class="sl-apple-section-label">SQUISH LAB / MEMBER OFFERS</div><div class="sl-apple-rail" id="sl-offer-card-rail"><button class="sl-apple-card" data-detail-id="sl-offer-detail-1" data-tone="warm" type="button"><span class="eyebrow">GIFT WITH PURCHASE</span><h3>滿 RM15， 自選一件贈品。</h3><p>商品小計滿 RM15，可免費自選一件中階或高階系列商品。每張訂單限一件；爆漿脆皮鴨蛋可計入門檻，但不作為贈品選項。</p><div class="art"><span class="art-number">01</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-offer-detail-2" data-tone="sage" type="button"><span class="eyebrow">PACKAGING</span><h3>讓每份作品， 都有合適的包裝。</h3><p>普通包裝免費。可選擇禮盒包裝，費用為 RM6.90。</p><div class="art"><span class="art-number">02</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-offer-detail-3" data-tone="gray" type="button"><span class="eyebrow">SIBU LOCAL DELIVERY</span><h3>詩巫本地 Grab， 滿 RM39 免派送費。</h3><p>適用於 Sibu 本地 Grab 派送；商品小計達 RM39，即可享免派送費。</p><div class="art"><span class="art-number">03</span></div><span aria-hidden="true" class="open-pill">›</span></button></div><div class="sl-apple-rail-controls" data-controls-for="sl-offer-card-rail"><button aria-label="上一張" data-dir="prev" type="button">‹</button><button aria-label="下一張" data-dir="next" type="button">›</button></div></section><section class="sl-apple-card-section"><div class="sl-apple-section-label">BEFORE YOU ORDER</div><div class="sl-apple-rail" id="sl-guide-card-rail"><button class="sl-apple-card" data-detail-id="sl-notice-detail-1" data-tone="warm" type="button"><span class="eyebrow">PURCHASE GUIDE / 01</span><h3>手作商品差異</h3><p>每件作品均以手工製作，形狀、塗裝及細節可能存在輕微差異；這些細節是手作作品的一部分。</p><div class="art"><span class="art-number">01</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-notice-detail-2" data-tone="sage" type="button"><span class="eyebrow">PURCHASE GUIDE / 02</span><h3>訂單與付款</h3><p>提交訂單後，工作室會透過你提供的聯絡方式確認商品、總額及付款安排。網站不會即時扣款。</p><div class="art"><span class="art-number">02</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-notice-detail-3" data-tone="gray" type="button"><span class="eyebrow">PURCHASE GUIDE / 03</span><h3>取貨方式</h3><p>目前提供詩巫面交、郵寄及 Grab 本地派送。請於結帳時選擇適合的方式。</p><div class="art"><span class="art-number">03</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-notice-detail-4" data-tone="dark" type="button"><span class="eyebrow">PURCHASE GUIDE / 04</span><h3>郵寄及派送</h3><p>郵寄費用與未確認的派送費用會在訂單確認時另行核算。Grab 商品小計滿 RM39 的免派送費設定依原網站規則執行。</p><div class="art"><span class="art-number">04</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-notice-detail-5" data-tone="warm" type="button"><span class="eyebrow">PURCHASE GUIDE / 05</span><h3>包裝選擇</h3><p>普通包裝免費；禮盒包裝費用為 RM6.90。實際包裝會按選項安排。</p><div class="art"><span class="art-number">05</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-notice-detail-6" data-tone="sage" type="button"><span class="eyebrow">PURCHASE GUIDE / 06</span><h3>滿額贈品</h3><p>商品小計滿 RM15，可免費自選一件中階或高階系列商品；爆漿脆皮鴨蛋可計入門檻，但不作為贈品選項。每張訂單限選一件。</p><div class="art"><span class="art-number">06</span></div><span aria-hidden="true" class="open-pill">›</span></button></div><div class="sl-apple-rail-controls" data-controls-for="sl-guide-card-rail"><button aria-label="上一張" data-dir="prev" type="button">‹</button><button aria-label="下一張" data-dir="next" type="button">›</button></div></section><div class="sl-detail-vault" id="sl-guide-detail-vault"><article class="sl-offer-gift sl-detail-source" hidden="True" id="sl-offer-detail-1" style="">
 <div class="sl-offer-kicker">GIFT WITH PURCHASE</div>
 <h4>滿 RM15，<br/>自選一件贈品。</h4>
 <p>商品小計滿 RM15，可免費自選一件中階或高階系列商品。每張訂單限一件；爆漿脆皮鴨蛋可計入門檻，但不作為贈品選項。</p>
 <div aria-hidden="true" class="sl-offer-art sl-gift-art"><span>15</span><i>RM</i><b>＋</b></div>
 <span class="sl-offer-foot">ONE GIFT PER ORDER</span>
-</article>
-<article class="sl-offer-card sl-offer-pack">
+</article><article class="sl-offer-pack sl-detail-source" hidden="True" id="sl-offer-detail-2" style="">
 <div class="sl-offer-kicker">PACKAGING</div>
 <h4>讓每份作品，<br/>都有合適的包裝。</h4>
 <p>普通包裝免費。可選擇禮盒包裝，費用為 RM6.90。</p>
 <div aria-hidden="true" class="sl-offer-art sl-pack-art"><span class="sl-pack-box"></span><span class="sl-pack-ribbon"></span></div>
 <span class="sl-offer-foot">STANDARD FREE · GIFT BOX RM6.90</span>
-</article>
-<article class="sl-offer-card sl-offer-grab">
+</article><article class="sl-offer-grab sl-detail-source" hidden="True" id="sl-offer-detail-3" style="">
 <div class="sl-offer-kicker">SIBU LOCAL DELIVERY</div>
 <h4>詩巫本地 Grab，<br/>滿 RM39 免派送費。</h4>
 <p>適用於 Sibu 本地 Grab 派送；商品小計達 RM39，即可享免派送費。</p>
 <div aria-hidden="true" class="sl-offer-art sl-grab-art"><span>RM</span><b>39</b><i>FREE DELIVERY</i></div>
 <span class="sl-offer-foot">SIBU LOCAL GRAB ONLY</span>
-</article>
-</div>
-</div>
-<div class="notice-list">
-<article class="notice"><h3>手作商品差異</h3><p>每件作品均以手工製作，形狀、塗裝及細節可能存在輕微差異；這些細節是手作作品的一部分。</p></article>
-<article class="notice"><h3>訂單與付款</h3><p>提交訂單後，工作室會透過你提供的聯絡方式確認商品、總額及付款安排。網站不會即時扣款。</p></article>
-<article class="notice"><h3>取貨方式</h3><p>目前提供詩巫面交、郵寄及 Grab 本地派送。請於結帳時選擇適合的方式。</p></article>
-<article class="notice"><h3>郵寄及派送</h3><p>郵寄費用與未確認的派送費用會在訂單確認時另行核算。Grab 商品小計滿 RM39 的免派送費設定依原網站規則執行。</p></article>
-<article class="notice"><h3>包裝選擇</h3><p>普通包裝免費；禮盒包裝費用為 RM6.90。實際包裝會按選項安排。</p></article>
-<article class="notice"><h3>滿額贈品</h3><p>商品小計滿 RM15，可免費自選一件中階或高階系列商品；爆漿脆皮鴨蛋可計入門檻，但不作為贈品選項。每張訂單限選一件。</p></article>
-</div></section>
+</article><article class="sl-detail-source sl-notice-detail" hidden="True" id="sl-notice-detail-1" style=""><h3>手作商品差異</h3><p>每件作品均以手工製作，形狀、塗裝及細節可能存在輕微差異；這些細節是手作作品的一部分。</p></article><article class="sl-detail-source sl-notice-detail" hidden="True" id="sl-notice-detail-2" style=""><h3>訂單與付款</h3><p>提交訂單後，工作室會透過你提供的聯絡方式確認商品、總額及付款安排。網站不會即時扣款。</p></article><article class="sl-detail-source sl-notice-detail" hidden="True" id="sl-notice-detail-3" style=""><h3>取貨方式</h3><p>目前提供詩巫面交、郵寄及 Grab 本地派送。請於結帳時選擇適合的方式。</p></article><article class="sl-detail-source sl-notice-detail" hidden="True" id="sl-notice-detail-4" style=""><h3>郵寄及派送</h3><p>郵寄費用與未確認的派送費用會在訂單確認時另行核算。Grab 商品小計滿 RM39 的免派送費設定依原網站規則執行。</p></article><article class="sl-detail-source sl-notice-detail" hidden="True" id="sl-notice-detail-5" style=""><h3>包裝選擇</h3><p>普通包裝免費；禮盒包裝費用為 RM6.90。實際包裝會按選項安排。</p></article><article class="sl-detail-source sl-notice-detail" hidden="True" id="sl-notice-detail-6" style=""><h3>滿額贈品</h3><p>商品小計滿 RM15，可免費自選一件中階或高階系列商品；爆漿脆皮鴨蛋可計入門檻，但不作為贈品選項。每張訂單限選一件。</p></article></div></section>
 <section class="section sl-feature-discovery sl-rebuilt-discovery" id="sl-feature-discovery">
 <div class="sl-discovery-heading">
 <div><div class="sl-overline">BEYOND THE OBJECT</div><h2>一間小小工作室，<br/><em>還有更多值得探索。</em></h2></div>
@@ -1918,31 +1989,37 @@ section.home-brand-poster {
 </section>
 <section class="section sl-feature-hub" id="sl-feature-hub">
 <div class="section-head"><h2>探索 SQUISH LAB</h2><small>DROP · JOURNAL · COMMUNITY</small></div>
-<div class="sl-feature-nav">
-<a href="#sl-drop">新品掉落</a><a href="#sl-archive">作品檔案</a><a href="#sl-journal">實驗室日誌</a><a href="#sl-care">保養指南</a><a href="#sl-community">買家靈感牆</a><a href="#sl-custom">許願訂製</a><a href="#sl-membership">會員集點</a>
-</div>
-<section class="sl-feature-block sl-drop-block" id="sl-drop">
+
+
+
+
+
+
+
+
+<section class="sl-feature-contact">
+<div><span>NEED A HAND?</span><h3>下單前有問題？</h3><p>付款方式、運費及訂單細節會在提交後由工作室人工確認。</p></div>
+<a href="https://www.instagram.com/squishlab.my/" rel="noopener" target="_blank">Instagram 客服 ↗</a>
+</section>
+<section class="sl-apple-card-section"><div class="sl-apple-section-label">EXPLORE THE STUDIO</div><div class="sl-apple-rail" id="sl-brand-card-rail"><button class="sl-apple-card" data-detail-id="sl-drop" data-tone="warm" type="button"><span class="eyebrow">01 / UPCOMING DROP</span><h3>下一次新品掉落</h3><p>新作品正在準備中。先把日期記下來，開放上架後再回來選購。</p><div class="art"><span class="art-number">01</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-archive" data-tone="sage" type="button"><span class="eyebrow">02 / WORKS RECORD</span><h3>作品檔案館</h3><p>記錄不同系列的作品設計。此區是作品展示，不代表目前有現貨。</p><div class="art"><span class="art-number">02</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-journal" data-tone="gray" type="button"><span class="eyebrow">03 / STUDIO JOURNAL</span><h3>實驗室日誌</h3><p>記錄材料、手感與作品製作方向。</p><div class="art"><span class="art-number">03</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-care" data-tone="dark" type="button"><span class="eyebrow">04 / CARE GUIDE</span><h3>捏捏保養指南</h3><p>簡單照顧，讓作品保持良好狀態。</p><div class="art"><span class="art-number">04</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-community" data-tone="warm" type="button"><span class="eyebrow">05 / COMMUNITY</span><h3>買家秀與靈感牆</h3><p>分享你的收藏、拍照佈置或作品靈感。</p><div class="art"><span class="art-number">05</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-custom" data-tone="sage" type="button"><span class="eyebrow">06 / CUSTOM REQUEST</span><h3>私人訂製・許願池</h3><p>告訴我們你想看到的顏色、尺寸或主題。</p><div class="art"><span class="art-number">06</span></div><span aria-hidden="true" class="open-pill">›</span></button><button class="sl-apple-card" data-detail-id="sl-membership" data-tone="gray" type="button"><span class="eyebrow">07 / SQUISH CLUB</span><h3>會員集點</h3><p>每日簽到累積本機點數，查看自己的集點進度。</p><div class="art"><span class="art-number">07</span></div><span aria-hidden="true" class="open-pill">›</span></button></div><div class="sl-apple-rail-controls" data-controls-for="sl-brand-card-rail"><button aria-label="上一張" data-dir="prev" type="button">‹</button><button aria-label="下一張" data-dir="next" type="button">›</button></div></section><div class="sl-detail-vault" id="sl-brand-detail-vault"><section class="sl-drop-block sl-detail-source" hidden="True" id="sl-drop" style="">
 <div class="sl-feature-eyebrow">SQUISH LAB / LIMITED DROP</div>
 <div class="sl-drop-layout">
 <div><span class="sl-live-tag"><i></i> UPCOMING DROP</span><h3>下一次新品掉落</h3><p>新作品正在準備中。先把日期記下來，開放上架後再回來選購。</p><div class="sl-drop-date">2026.12.10 <small>上新日期 · 馬來西亞時間</small></div></div>
 <div aria-live="off" class="sl-countdown" id="sl-drop-countdown"><div><b id="sl-drop-days">--</b><small>天</small></div><div><b id="sl-drop-hours">--</b><small>時</small></div><div><b id="sl-drop-minutes">--</b><small>分</small></div><div><b id="sl-drop-seconds">--</b><small>秒</small></div></div>
 </div>
 <div class="sl-drop-foot">倒數以 2026 年 12 月 10 日 00:00（馬來西亞時間）為準；實際商品與庫存以上架頁面為準。</div>
-</section>
-<section class="sl-feature-block" id="sl-archive">
+</section><section class="sl-detail-source" hidden="True" id="sl-archive" style="">
 <div class="sl-feature-heading"><div><div class="sl-feature-eyebrow">THE ARCHIVE / WORKS RECORD</div><h3>作品檔案館</h3><p>記錄不同系列的作品設計。此區是作品展示，不代表目前有現貨。</p></div><span class="sl-feature-count">COLLECTION NOTES</span></div>
 <div class="sl-archive-grid" id="sl-archive-grid"></div>
 <div class="sl-archive-foot sl-keep-brand"><div class="sl-archive-brandline"><i></i><span>SQUISH LAB</span><i></i></div><div class="sl-archive-tagline">SQUISH · CREATE · ENJOY</div></div>
-</section>
-<section class="sl-feature-block" id="sl-journal">
+</section><section class="sl-detail-source" hidden="True" id="sl-journal" style="">
 <div class="sl-feature-heading"><div><div class="sl-feature-eyebrow">LAB JOURNAL / RESEARCH NOTES</div><h3>實驗室日誌</h3><p>記錄材料、手感與作品製作方向。</p></div></div>
 <div class="sl-journal-grid">
 <article><span>01 / MATERIAL</span><h4>脆皮外層的質感</h4><p>工作室目前以脆皮蠟作為外層材料，持續留意表面質地、完整度與每件作品的呈現。</p><small>材料筆記 · SQUISH LAB</small></article>
 <article><span>02 / TEXTURE</span><h4>捏捏基底與回彈</h4><p>從軟硬度到回彈觸感，逐步調整捏捏基底，希望兼顧造型與按捏體驗。</p><small>手感筆記 · SQUISH LAB</small></article>
 <article><span>03 / HANDMADE</span><h4>每件作品都有細節差異</h4><p>手工製作保留了每件作品的獨特性，形狀、表面紋理與細節可能略有不同。</p><small>製作筆記 · SQUISH LAB</small></article>
 </div>
-</section>
-<section class="sl-feature-block" id="sl-care">
+</section><section class="sl-detail-source" hidden="True" id="sl-care" style="">
 <div class="sl-feature-heading"><div><div class="sl-feature-eyebrow">CARE GUIDE / KEEP IT LOVELY</div><h3>捏捏保養指南</h3><p>簡單照顧，讓作品保持良好狀態。</p></div></div>
 <div class="sl-care-grid">
 <article><b>01</b><h4>日常防塵</h4><p>不使用時放回乾淨收納袋或盒子，避免長時間裸露在灰塵較多的環境。</p></article>
@@ -1951,8 +2028,7 @@ section.home-brand-poster {
 <article><b>04</b><h4>分開收納</h4><p>不同作品分開放置，避免重物長時間壓住，也減少表面互相摩擦或沾黏。</p></article>
 </div>
 <p class="sl-care-note">不同款式的材料與結構可能不同；若個別商品附有專屬保養說明，請以該商品說明為準。</p>
-</section>
-<section class="sl-feature-block" id="sl-community">
+</section><section class="sl-detail-source" hidden="True" id="sl-community" style="">
 <div class="sl-feature-heading"><div><div class="sl-feature-eyebrow">COMMUNITY WALL / CUSTOMER MOMENTS</div><h3>買家秀與靈感牆</h3><p>分享你的收藏、拍照佈置或作品靈感。</p><button class="sl-inline-open-form" data-open-sl-modal="showcase" type="button">開啟投稿表單 ↗</button></div></div>
 <div class="sl-community-layout">
 <div class="sl-community-empty"><div class="sl-community-mark">✳</div><b>YOUR MOMENT, YOUR SQUISH</b><p>投稿內容會先由工作室確認，再決定是否公開展示。此頁目前不會自動把投稿同步到公開網站。</p><a href="https://www.instagram.com/squishlab.my/" rel="noopener" target="_blank">前往 Instagram @squishlab.my ↗</a></div>
@@ -1965,8 +2041,7 @@ section.home-brand-poster {
 <button type="submit">整理投稿內容</button><p class="sl-form-hint" id="sl-community-status">整理後可複製文字，再到 Instagram 私訊附上照片。</p>
 </form>
 </div>
-</section>
-<section class="sl-feature-block" id="sl-custom">
+</section><section class="sl-detail-source" hidden="True" id="sl-custom" style="">
 <div class="sl-feature-heading"><div><div class="sl-feature-eyebrow">CUSTOM REQUEST / WISH LIST</div><h3>私人訂製・許願池</h3><p>告訴我們你想看到的顏色、尺寸或主題。</p><button class="sl-inline-open-form" data-open-sl-modal="wish" type="button">開啟許願表單 ↗</button></div></div>
 <form class="sl-feature-form sl-custom-form" id="sl-custom-form">
 <label>想要的主題<input maxlength="60" name="theme" placeholder="例如：抹茶甜點、動物、夾心造型" required=""/></label>
@@ -1974,22 +2049,16 @@ section.home-brand-poster {
 <label>其他細節<textarea maxlength="400" name="details" placeholder="可描述形狀、脆皮感、預算或希望完成的時間。"></textarea></label>
 <button type="submit">提交訂製想法</button><p class="sl-form-hint" id="sl-custom-status">這是訂製意願詢問，不代表已接單或確認價格；工作室會再確認可行性。</p>
 </form>
-</section>
-<section class="sl-feature-block" id="sl-membership">
+</section><section class="sl-detail-source" hidden="True" id="sl-membership" style="">
 <div class="sl-feature-heading"><div><div class="sl-feature-eyebrow">SQUISH CLUB / LOCAL MEMBER CARD</div><h3>會員集點</h3><p>每日簽到累積本機點數，查看自己的集點進度。</p></div></div>
 <div class="sl-member-card">
 <div><span>YOUR SQUISH CLUB</span><strong id="sl-member-points">0</strong><small>目前點數</small></div>
 <div class="sl-member-side"><b>10 點</b><small>可提出小禮兌換申請</small><button id="sl-checkin" type="button">今日簽到 +1</button><button id="sl-redeem" type="button">提出兌換申請</button></div>
 </div>
 <p class="sl-form-hint" id="sl-member-status">點數保存在目前裝置及瀏覽器。尚未連接會員伺服器，跨裝置不會同步；兌換仍需工作室確認。</p>
-</section>
-<section class="sl-feature-contact">
-<div><span>NEED A HAND?</span><h3>下單前有問題？</h3><p>付款方式、運費及訂單細節會在提交後由工作室人工確認。</p></div>
-<a href="https://www.instagram.com/squishlab.my/" rel="noopener" target="_blank">Instagram 客服 ↗</a>
-</section>
-</section></main>
+</section></div></section></main>
 <footer class="footer"><div class="shell footer-inner"><div><b>SQUISH LAB</b><p>捏物研室｜把柔軟，變成日常。</p><p>Sibu, Sarawak, Malaysia</p></div><div>INDEPENDENT OBJECT STUDIO · HANDMADE WITH CARE</div><div>© 2026 SQUISH LAB</div></div></footer>
-<nav aria-label="手機導覽" class="bottom-nav"><button class="active" data-go="home"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3.5 10.5 12 3.8l8.5 6.7v9.7h-6v-6.1h-5v6.1h-6z"></path></svg>⌂首頁</button><button data-go="shop"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="6.5" rx="1.2" width="6.5" x="4" y="4"></rect><rect height="6.5" rx="1.2" width="6.5" x="13.5" y="4"></rect><rect height="6.5" rx="1.2" width="6.5" x="4" y="13.5"></rect><rect height="6.5" rx="1.2" width="6.5" x="13.5" y="13.5"></rect></svg>▦商品</button><button data-go="brand"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.2"></circle><path d="M4.7 7.5 7 9"></path></svg>◉品牌</button><button data-go="guide"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 3.8h12a1.8 1.8 0 0 1 1.8 1.8v13.6H7.5A2.5 2.5 0 0 1 5 16.7V5.5a1.7 1.7 0 0 1 1-1.7Z"></path><path d="M8.5 8h7M8.5 11.5h7M8.5 15h5"></path></svg>▤須知</button><button data-go="bag"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 8.5h14l1.2 12H3.8z"></path><path d="M8.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5"></path></svg>▣購物袋</button><button data-go="tracking"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>⌕查單</button></nav>
+<nav aria-label="手機導覽" class="bottom-nav"><button aria-label="首頁" class="active" data-go="home" data-label="首頁"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3.5 10.5 12 3.8l8.5 6.7v9.7h-6v-6.1h-5v6.1h-6z"></path></svg></button><button aria-label="商品" data-go="shop" data-label="商品"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="6.5" rx="1.2" width="6.5" x="4" y="4"></rect><rect height="6.5" rx="1.2" width="6.5" x="13.5" y="4"></rect><rect height="6.5" rx="1.2" width="6.5" x="4" y="13.5"></rect><rect height="6.5" rx="1.2" width="6.5" x="13.5" y="13.5"></rect></svg></button><button aria-label="品牌" data-go="brand" data-label="品牌"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.2"></circle><path d="M4.7 7.5 7 9"></path></svg></button><button aria-label="須知" data-go="guide" data-label="須知"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 3.8h12a1.8 1.8 0 0 1 1.8 1.8v13.6H7.5A2.5 2.5 0 0 1 5 16.7V5.5a1.7 1.7 0 0 1 1-1.7Z"></path><path d="M8.5 8h7M8.5 11.5h7M8.5 15h5"></path></svg></button><button aria-label="購物袋" data-go="bag" data-label="購物袋"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 8.5h14l1.2 12H3.8z"></path><path d="M8.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5"></path></svg></button><button aria-label="查單" data-go="tracking" data-label="查單"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg></button></nav>
 <div class="modal-backdrop" id="spec-modal" role="presentation"><section aria-labelledby="spec-title" aria-modal="true" class="modal" role="dialog"><div class="modal-head"><div><div class="eyebrow">PERSONALIZE YOUR PIECE</div><h3 id="spec-title">商品規格</h3></div><button aria-label="關閉" class="close" id="spec-close">×</button></div><div class="product-name" id="spec-product"></div><div class="field"><label>選擇脆皮厚度 *</label><select id="crust"><option value="">請選擇</option><option>薄脆</option><option>標準脆皮</option><option>厚脆</option></select></div><div class="field" hidden="" id="color-field"><label id="color-label">選擇顏色 *</label><div class="color-options" id="color-options"></div></div><div class="field" hidden="" id="blindbox-field"><label>盲盒預算 *</label><select id="blindbox-price"><option value="">選擇預算</option><option value="12.08">RM 12.08</option><option value="21.08">RM 21.08</option><option value="36.08">RM 36.08</option><option value="48.08">RM 48.08</option><option value="52.08">RM 52.08</option></select><label>內容比例 *</label><select id="blindbox-ratio"><option value="">選擇比例</option><option>高階3:7基礎</option><option>高階7:3基礎</option><option>高階5:5基礎</option></select></div><div class="field"><label for="spec-notes">備註（選填）</label><textarea id="spec-notes"></textarea></div><div class="total-line"><span>商品價格</span><b id="spec-price">RM 0.00</b></div><button class="btn primary" id="spec-add">確認規格並加入購物袋</button></section></div>
 <div class="modal-backdrop" id="gift-modal"><section aria-labelledby="gift-title" aria-modal="true" class="modal" role="dialog"><div class="modal-head"><div><div class="eyebrow">A LITTLE GIFT</div><h3 id="gift-title">選擇你的滿額贈品</h3></div><button class="close" id="gift-close">×</button></div><p class="product-meta">滿 RM15 可免費自選一件中階或高階商品（每張訂單限一件）。</p><div class="grid" id="gift-choices"></div></section></div>
 <iframe hidden="" id="order-frame" name="order-frame" title="訂單提交"></iframe>
@@ -2244,57 +2313,95 @@ $("#brand-logo").src=DATA.logo;$("#hero-metal").src="data:image/jpeg;base64,/9j/
 initCanvas();renderProducts();renderCart();setStep(1);const pendingId=localStorage.getItem("slPendingOrderId");if(pendingId){$("#checkout-status").textContent="上一筆訂單尚未取得確認回執（"+pendingId+"）。請先使用訂單查詢核對，不要重複提交。";$("#place-order").disabled=true;}
 </script>
 <script id="sl-six-page-controller">
-/* Six-page navigation controller; original commerce logic and IDs remain intact. */
+/* Six-page controller: keep the supplied source architecture and commerce logic intact. */
 (()=>{
  const main=document.querySelector('main'); if(!main)return;
  const groups=[
-  {id:'home',sections:['home','sl-home-drop-teaser','home-tier-showcases','home-brand-poster','discovery','sl-feature-discovery','sl-home-community-launch','sl-feature-hub']},
+  {id:'home',sections:['home','sl-home-drop-teaser','home-tier-showcases','home-brand-poster','discovery']},
   {id:'shop',sections:['shop']},
-  {id:'brand',sections:['brand']},
+  {id:'brand',sections:['brand','sl-feature-hub']},
   {id:'guide',sections:['guide']},
   {id:'bag',sections:['bag','checkout']},
   {id:'tracking',sections:['tracking']}
  ];
  const pages=new Map();
  groups.forEach(group=>{
-  const page=document.createElement('div');page.className='sl-app-page';page.dataset.page=group.id;page.id='sl-page-'+group.id;
+  const page=document.createElement('div');
+  page.className='sl-app-page';page.dataset.page=group.id;page.id='sl-page-'+group.id;
   const nodes=group.sections.map(id=>document.getElementById(id)).filter(Boolean);
   if(!nodes.length)return;
   main.insertBefore(page,nodes[0]);nodes.forEach(node=>page.appendChild(node));pages.set(group.id,page);
  });
- const navs=[...document.querySelectorAll('[data-go]')];
+ const navs=[...document.querySelectorAll('.bottom-nav [data-go],.desktop-nav [data-go]')];
  const normalize=id=>id==='checkout'?'bag':id;
  let active='home',serial=0;
- function setActiveNav(id){navs.forEach(b=>{const on=normalize(b.dataset.go)===id;b.classList.toggle('active',on);if(b.hasAttribute('aria-current'))b.removeAttribute('aria-current');if(on)b.setAttribute('aria-current','page')});}
+ function setActiveNav(id){
+  navs.forEach(b=>{
+   const on=normalize(b.dataset.go)===id;
+   b.classList.toggle('active',on);
+   if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+ }
  function route(id,opts={}){
   id=normalize(id);if(!pages.has(id))return;
   const ticket=++serial,old=pages.get(active),next=pages.get(id);
-  pages.forEach((p,key)=>{if(key!==active){p.classList.remove('is-active','is-entering','is-leaving');p.setAttribute('aria-hidden','true');}});
-  if(id===active){if(opts.target){const t=document.getElementById(opts.target);t?.scrollIntoView({block:'start',behavior:'smooth'});}else if(!opts.keepScroll)window.scrollTo({top:0,behavior:'smooth'});return;}
-  if(old){old.classList.remove('is-entering');old.classList.add('is-leaving');old.setAttribute('aria-hidden','true');setTimeout(()=>{if(ticket===serial){old.classList.remove('is-active','is-leaving');}},350);}
-  active=id;next.classList.add('is-active');next.setAttribute('aria-hidden','false');next.classList.remove('is-leaving');next.classList.add('is-entering');setActiveNav(id);
+  if(id===active){
+   if(opts.target)document.getElementById(opts.target)?.scrollIntoView({block:'start',behavior:'smooth'});
+   else if(!opts.keepScroll)window.scrollTo({top:0,behavior:'smooth'});
+   return;
+  }
+  if(old){
+   old.classList.remove('is-entering');old.classList.add('is-leaving');
+   old.setAttribute('aria-hidden','true');
+   setTimeout(()=>{if(ticket===serial){old.classList.remove('is-active','is-leaving');}},320);
+  }
+  active=id;next.classList.add('is-active');next.setAttribute('aria-hidden','false');
+  next.classList.remove('is-leaving');next.classList.add('is-entering');
+  setActiveNav(id);
   window.scrollTo({top:0,behavior:opts.instant?'auto':'smooth'});
-  setTimeout(()=>{if(ticket!==serial)return;next.classList.remove('is-entering');if(opts.target){document.getElementById(opts.target)?.scrollIntoView({block:'start',behavior:'smooth'});}},580);
+  setTimeout(()=>{
+   if(ticket!==serial)return;
+   next.classList.remove('is-entering');
+   if(opts.target)document.getElementById(opts.target)?.scrollIntoView({block:'start',behavior:'smooth'});
+  },420);
  }
  window.go=(id)=>route(id,{target:id==='checkout'?'checkout':null});
- // Replace nav listeners so rapid taps cannot queue stale scroll operations.
- navs.forEach(button=>{const clone=button.cloneNode(true);button.replaceWith(clone);clone.addEventListener('click',()=>route(clone.dataset.go));});
- document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);if(document.getElementById(id)){e.preventDefault();route(id,{target:id==='checkout'?'checkout':null});}}));
- // Tier entry points use the existing category tabs and product data.
- document.querySelectorAll('[data-tier-target]').forEach(link=>link.addEventListener('click',e=>{
-  e.preventDefault();const level=link.dataset.tierTarget;route('shop',{target:'shop'});
-  setTimeout(()=>{const tab=document.querySelector(`#shop [data-cat=\"${level}\"]`);if(tab)tab.click();document.querySelector('#shop .catalog-controls')?.scrollIntoView({block:'start',behavior:'smooth'});},620);
+ navs.forEach(button=>{
+  const clone=button.cloneNode(true);button.replaceWith(clone);
+  clone.addEventListener('click',()=>route(clone.dataset.go));
+ });
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href').slice(1);
+  if(document.getElementById(id)){e.preventDefault();route(id,{target:id==='checkout'?'checkout':id});}
  }));
- // Any direct calls to checkout should open the bag page and reveal checkout.
- const checkoutStart=document.getElementById('checkout-start');if(checkoutStart){checkoutStart.addEventListener('click',()=>{if(document.querySelector('#cart-list')?.children.length){route('bag',{target:'checkout'});}},true);}
- pages.forEach((p,id)=>{p.classList.toggle('is-active',id==='home');p.setAttribute('aria-hidden',id==='home'?'false':'true');});setActiveNav('home');
- // Press-origin liquid reflection works for mouse, pen and touch.
+ document.querySelectorAll('[data-tier-target]').forEach(link=>link.addEventListener('click',e=>{
+  e.preventDefault();const level=link.dataset.tierTarget;route('shop');
+  setTimeout(()=>{
+   const tab=document.querySelector(`#shop [data-cat="${level}"]`);
+   if(tab)tab.click();
+   document.querySelector('#shop .catalog-controls')?.scrollIntoView({block:'start',behavior:'smooth'});
+  },460);
+ }));
+ const checkoutStart=document.getElementById('checkout-start');
+ if(checkoutStart)checkoutStart.addEventListener('click',()=>{
+  if(document.querySelector('#cart-list')?.children.length)route('bag',{target:'checkout'});
+ },true);
+ pages.forEach((p,id)=>{
+  p.classList.toggle('is-active',id==='home');
+  p.setAttribute('aria-hidden',id==='home'?'false':'true');
+ });
+ setActiveNav('home');
  const pressables='button,.btn,.add,a[role="button"]';
- document.addEventListener('pointerdown',e=>{const el=e.target.closest(pressables);if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty('--sl-x',((e.clientX-r.left)/Math.max(r.width,1)*100)+'%');el.style.setProperty('--sl-y',((e.clientY-r.top)/Math.max(r.height,1)*100)+'%');el.classList.add('is-pressing');},{passive:true});
+ document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest(pressables);if(!el)return;
+  const r=el.getBoundingClientRect();
+  el.style.setProperty('--sl-x',((e.clientX-r.left)/Math.max(r.width,1)*100)+'%');
+  el.style.setProperty('--sl-y',((e.clientY-r.top)/Math.max(r.height,1)*100)+'%');
+  el.classList.add('is-pressing');
+ },{passive:true});
  const release=()=>document.querySelectorAll('.is-pressing').forEach(el=>el.classList.remove('is-pressing'));
- document.addEventListener('pointerup',release,{passive:true});document.addEventListener('pointercancel',release,{passive:true});document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse')e.target.closest?.(pressables)?.classList.remove('is-pressing')},{passive:true});
- // Ensure the bottom dock labels are independent of decorative glyph text.
- document.querySelectorAll('.bottom-nav [data-go]').forEach(b=>{const labels={home:'首頁',shop:'商品',brand:'品牌',guide:'須知',bag:'購物袋',tracking:'查單'};b.dataset.label=labels[b.dataset.go]||b.dataset.go;});
+ document.addEventListener('pointerup',release,{passive:true});
+ document.addEventListener('pointercancel',release,{passive:true});
 })();
 </script><script id="sl-restored-feature-logic">
 /* Restored feature interactions from indexxxx(5).html */
@@ -3005,7 +3112,363 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--sl-header-height,76px)
 }
 @media(prefers-reduced-motion:reduce){#sl-feature-hub,#sl-drop{scroll-behavior:auto!important}}
 </style>
-<script id="sl-tier-reveal-runtime">(()=>{const root=document.getElementById('home-tier-showcases');if(!root)return;const items=[...root.querySelectorAll('.sl-editorial-product')];if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(x=>x.classList.add('is-tier-visible'));return;}document.documentElement.classList.add('sl-tier-motion-ready');const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-tier-visible');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});items.forEach(x=>io.observe(x));})();</script></body></html>
+<script id="sl-tier-reveal-runtime">(()=>{const root=document.getElementById('home-tier-showcases');if(!root)return;const items=[...root.querySelectorAll('.sl-editorial-product')];if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(x=>x.classList.add('is-tier-visible'));return;}document.documentElement.classList.add('sl-tier-motion-ready');const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-tier-visible');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});items.forEach(x=>io.observe(x));})();</script>
+<style id="sl-clean-six-page-repair">
+/* Six clean destinations: one active page at a time, no side-by-side page leakage. */
+.sl-app-page{display:none!important;width:100%;min-width:0;overflow:visible}
+.sl-app-page.is-active{display:block!important}
+.sl-app-page.is-leaving{display:none!important}
+.sl-app-page.is-entering{animation:slSixPageIn .36s cubic-bezier(.22,1,.36,1) both}
+@keyframes slSixPageIn{from{opacity:0;transform:translate3d(0,8px,0) scale(.996)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.sl-app-page.is-entering{animation:none}}
+/* Header: no broken empty logo image or oversized top area. */
+.brandmark{gap:12px!important;min-width:0!important}
+.brandmark img{display:none!important}
+.brandmark:before{content:"S";display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid rgba(67,93,71,.22);color:#435D47;font:500 19px/1 Georgia,serif;letter-spacing:.04em;background:rgba(255,255,255,.35)}
+.brandmark strong{font-size:13px!important;letter-spacing:.17em!important;color:#263D2C!important}
+.brandmark small{font-size:9px!important;letter-spacing:.24em!important;color:#718174!important}
+/* Every page begins consistently below the fixed header. */
+.sl-app-page>.shell.section{padding-top:30px!important;padding-bottom:44px!important}
+.sl-app-page>.shell.hero{padding-top:30px!important;padding-bottom:36px!important;min-height:0!important}
+.sl-app-page .section-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:9px!important;margin:0 0 24px!important;padding:0 0 18px!important;border-bottom:1px solid rgba(67,93,71,.17)!important}
+.sl-app-page .section-head>div{width:100%;min-width:0}
+.sl-app-page .section-head h2{margin:0!important;font-size:clamp(25px,6vw,32px)!important;line-height:1.2!important;font-weight:550!important}
+.sl-app-page .section-head p{display:block!important;position:static!important;max-width:100%!important;margin:0!important;font-size:12px!important;line-height:1.65!important;color:#647568!important}
+/* Offer cards become true one-at-a-time pagination, rather than clipped horizontal columns. */
+#guide .sl-offer-carousel{width:100%!important;min-width:0!important;margin:24px 0 30px!important;overflow:hidden!important}
+#guide .sl-offer-carousel-head{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:12px!important;margin:0 0 16px!important}
+#guide .sl-offer-carousel-head h3{font-size:clamp(23px,6vw,30px)!important;line-height:1.2!important;letter-spacing:-.025em!important;margin:8px 0 0!important}
+#guide .sl-offer-eyebrow{font-size:10px!important;letter-spacing:.14em!important}
+#guide .sl-offer-controls{display:flex!important;gap:8px!important;flex:none!important}
+#guide .sl-offer-arrow{width:40px!important;height:40px!important;min-width:40px!important;border-radius:50%!important;font-size:22px!important}
+#guide .sl-offer-track{
+ display:flex!important;flex-direction:row!important;gap:0!important;
+ width:100%!important;max-width:100%!important;overflow-x:auto!important;
+ overflow-y:hidden!important;scroll-snap-type:x mandatory!important;
+ scroll-behavior:smooth!important;overscroll-behavior-x:contain!important;
+ -webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;
+ padding:0!important;margin:0!important;
+}
+#guide .sl-offer-track::-webkit-scrollbar{display:none!important}
+#guide .sl-offer-card{
+ flex:0 0 100%!important;width:100%!important;min-width:100%!important;
+ max-width:100%!important;box-sizing:border-box!important;
+ min-height:390px!important;height:auto!important;padding:24px!important;
+ border-radius:22px!important;overflow:hidden!important;scroll-snap-align:start!important;
+ position:relative!important;
+}
+#guide .sl-offer-card h4{max-width:100%!important;font-size:clamp(23px,6vw,31px)!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+#guide .sl-offer-card p{max-width:100%!important;font-size:13px!important;line-height:1.75!important;overflow-wrap:anywhere!important}
+#guide .sl-offer-art{max-width:100%!important;right:18px!important;bottom:55px!important;transform:scale(.82);transform-origin:bottom right}
+#guide .sl-offer-foot{max-width:calc(100% - 12px)!important;font-size:9px!important;letter-spacing:.12em!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#guide .notice-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:24px!important}
+#guide .notice{min-width:0!important;padding:16px!important;border-radius:16px!important}
+#guide .notice h3{font-size:14px!important;line-height:1.35!important}
+#guide .notice p{font-size:11px!important;line-height:1.7!important;overflow-wrap:anywhere!important}
+/* The dock has icon-only SVGs and clean labels, with no duplicate decorative glyphs. */
+.bottom-nav{width:min(620px,calc(100% - 24px))!important;height:68px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:5px!important;gap:3px!important}
+.bottom-nav button{font-size:0!important;gap:4px!important;min-width:0!important;padding:4px 1px!important}
+.bottom-nav button svg{width:19px!important;height:19px!important;display:block!important}
+.bottom-nav button:after{content:attr(data-label)!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;transform:none!important;filter:none!important;background:none!important;font-size:9px!important;line-height:1.2!important;white-space:nowrap!important;letter-spacing:0!important;color:inherit!important}
+body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+@media(max-width:760px){
+ .topbar{height:64px!important}
+ .sl-app-page>.shell.section{padding-top:24px!important;padding-bottom:32px!important}
+ .sl-app-page>.shell.hero{padding-top:24px!important}
+ #guide .sl-offer-card{min-height:370px!important;padding:20px!important}
+ #guide .notice-list{grid-template-columns:1fr!important;gap:9px!important}
+ #guide .notice{padding:15px!important}
+ .bottom-nav{height:66px!important;left:10px!important;right:10px!important;width:auto!important;transform:none!important}
+ .bottom-nav button:after{font-size:8.5px!important}
+}
+</style>
+<script id="sl-clean-offer-pagination">
+(()=>{
+ const track=document.getElementById('sl-offer-track');
+ if(!track)return;
+ const cards=[...track.querySelectorAll('.sl-offer-card')];
+ const prev=document.querySelector('[data-offer-prev]');
+ const next=document.querySelector('[data-offer-next]');
+ let index=0;
+ const go=(n)=>{
+  index=(n+cards.length)%cards.length;
+  const card=cards[index];
+  track.scrollTo({left:card.offsetLeft-track.offsetLeft,behavior:'smooth'});
+  if(prev)prev.disabled=index===0;
+  if(next)next.disabled=index===cards.length-1;
+ };
+ prev?.addEventListener('click',()=>go(index-1));
+ next?.addEventListener('click',()=>go(index+1));
+ let settle;
+ track.addEventListener('scroll',()=>{
+  clearTimeout(settle);
+  settle=setTimeout(()=>{
+   const x=track.scrollLeft;
+   let nearest=0,dist=Infinity;
+   cards.forEach((card,i)=>{const d=Math.abs((card.offsetLeft-track.offsetLeft)-x);if(d<dist){dist=d;nearest=i;}});
+   index=nearest;
+  },90);
+ },{passive:true});
+ go(0);
+})();
+</script>
+<style id="sl-apple-carousel-pages-v2">
+:root{--sl-apple-bg:#f5f5f7;--sl-apple-ink:#1d1d1f;--sl-apple-muted:#6e6e73}
+#sl-page-brand,#sl-page-guide{background:var(--sl-apple-bg)!important;color:var(--sl-apple-ink)!important;padding:38px 0 46px!important}
+#brand,#guide{background:transparent!important}
+#sl-page-brand .section-head,#sl-page-guide .section-head{display:block!important;padding:0 28px!important;margin:0 0 30px!important;border:0!important}
+#sl-page-brand .section-head h2,#sl-page-guide .section-head h2{font-size:clamp(30px,8vw,44px)!important;line-height:1.08!important;letter-spacing:-.045em!important;font-weight:650!important;color:#1d1d1f!important;max-width:620px!important}
+#sl-page-brand .section-head p,#sl-page-guide .section-head p{display:block!important;max-width:620px!important;margin:14px 0 0!important;font-size:14px!important;line-height:1.55!important;color:#424245!important}
+#sl-page-brand .section-head:before,#sl-page-guide .section-head:before{display:none!important}
+#sl-page-brand .sl-feature-nav{display:none!important}
+#sl-page-brand .sl-feature-block,#sl-page-guide .sl-offer-card,#sl-page-guide .notice{display:none!important}
+.sl-apple-section-label{padding:0 28px;margin:34px 0 14px;font-size:11px;font-weight:600;letter-spacing:.12em;color:#6e6e73;text-transform:uppercase}
+.sl-apple-rail{display:flex!important;gap:18px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0 28px 12px!important;scroll-snap-type:x mandatory!important;scroll-padding-left:28px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important}
+.sl-apple-rail::-webkit-scrollbar{display:none!important}
+.sl-apple-card{position:relative;flex:0 0 min(78vw,500px);width:min(78vw,500px);min-width:min(78vw,500px);min-height:470px;max-height:560px;box-sizing:border-box;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:30px 28px 26px;border:0!important;border-radius:34px!important;background:#fff!important;color:#1d1d1f!important;box-shadow:none!important;overflow:hidden;cursor:pointer;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.sl-apple-card:active{transform:scale(.985)}
+.sl-apple-card .eyebrow{font-size:12px;letter-spacing:.02em;font-weight:600;color:#6e6e73;margin:0 0 18px}
+.sl-apple-card h3{font-size:clamp(24px,6vw,34px)!important;line-height:1.12!important;letter-spacing:-.035em!important;font-weight:650!important;color:#1d1d1f!important;margin:0 0 14px!important;max-width:100%!important;overflow-wrap:anywhere}
+.sl-apple-card p{font-size:15px!important;line-height:1.42!important;color:#424245!important;margin:0!important;max-width:100%!important;overflow-wrap:anywhere}
+.sl-apple-card .art{margin:auto auto 0;min-height:130px;width:100%;display:flex;align-items:center;justify-content:center;color:#dfe7df;font-size:clamp(66px,18vw,120px);font-weight:650;letter-spacing:-.06em}
+.sl-apple-card .art-number{font-size:clamp(78px,20vw,132px);line-height:.9;color:#dce5dc;font-weight:650;letter-spacing:-.08em}
+.sl-apple-card .open-pill{position:absolute;right:24px;bottom:24px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f0f0f2;color:#6e6e73;font-size:27px;line-height:1}
+.sl-apple-rail-controls{display:flex;justify-content:flex-end;gap:12px;padding:18px 28px 0}
+.sl-apple-rail-controls button{width:48px;height:48px;border:0;border-radius:50%;background:#e8e8ed;color:#6e6e73;font-size:25px;display:grid;place-items:center}
+.sl-apple-rail-controls button:disabled{opacity:.35}
+.sl-apple-card[data-tone="sage"]{background:#e8eee8!important}
+.sl-apple-card[data-tone="dark"]{background:#1d3528!important;color:#fff!important}
+.sl-apple-card[data-tone="dark"] :is(.eyebrow,h3,p){color:#fff!important}
+.sl-apple-card[data-tone="dark"] p{opacity:.84}
+.sl-apple-card[data-tone="warm"]{background:#fff!important}
+.sl-apple-card[data-tone="gray"]{background:#ececf0!important}
+.sl-apple-detail-backdrop{position:fixed;inset:0;z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:0;background:rgba(0,0,0,.34);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.sl-apple-detail-backdrop.open{display:flex;animation:slAppleFade .18s ease-out}
+.sl-apple-detail-sheet{width:min(720px,100%);max-height:min(86dvh,820px);overflow:auto;background:#fff;border-radius:28px 28px 0 0;padding:12px 24px calc(28px + env(safe-area-inset-bottom));box-shadow:0 -12px 60px rgba(0,0,0,.15);animation:slAppleUp .38s cubic-bezier(.22,1,.36,1)}
+.sl-apple-sheet-grabber{width:38px;height:5px;border-radius:5px;background:#d2d2d7;margin:0 auto 18px}
+.sl-apple-sheet-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.sl-apple-sheet-label{font-size:11px;letter-spacing:.1em;color:#6e6e73}
+.sl-apple-sheet-close{border:0;border-radius:50%;width:34px;height:34px;background:#f2f2f4;color:#1d1d1f;font-size:21px}
+.sl-apple-sheet-content{color:#1d1d1f}
+.sl-apple-sheet-content>*{display:block!important;visibility:visible!important;opacity:1!important}
+.sl-apple-sheet-content .sl-feature-block,.sl-apple-sheet-content .notice,.sl-apple-sheet-content .sl-offer-card{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0!important;width:100%!important;max-width:100%!important;display:block!important}
+.sl-apple-sheet-content :is(h1,h2,h3,h4){color:#1d1d1f!important;font-size:24px!important;line-height:1.18!important}
+.sl-apple-sheet-content :is(p,li,label,small){color:#424245!important;opacity:1!important;font-size:14px!important;line-height:1.65!important}
+.sl-apple-sheet-content :is(input,textarea,select){max-width:100%;font-size:16px!important}
+.sl-apple-sheet-content .sl-journal-grid,.sl-apple-sheet-content .sl-care-grid{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+.sl-apple-sheet-content .sl-journal-grid article,.sl-apple-sheet-content .sl-care-grid article{background:#f5f5f7!important;border:0!important;border-radius:18px!important;padding:18px!important}
+.sl-apple-sheet-content .sl-feature-contact{display:block!important}
+@keyframes slAppleFade{from{opacity:0}to{opacity:1}}
+@keyframes slAppleUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+ #sl-page-brand,#sl-page-guide{padding-top:30px!important}
+ #sl-page-brand .section-head,#sl-page-guide .section-head{padding:0 28px!important;margin-bottom:26px!important}
+ .sl-apple-card{min-height:440px;max-height:520px;padding:26px 24px 24px;border-radius:30px!important}
+ .sl-apple-rail{gap:16px!important;padding-left:28px!important;padding-right:28px!important}
+ .sl-apple-rail-controls{padding-right:28px}
+ .sl-apple-detail-sheet{padding-left:20px;padding-right:20px}
+}
+</style>
+<script id="sl-apple-carousel-pages-v2-runtime">
+(()=>{
+ const brand=document.getElementById('sl-feature-hub');
+ const guide=document.getElementById('guide');
+ if(!brand&&!guide)return;
+ const modal=document.createElement('div');
+ modal.className='sl-apple-detail-backdrop';
+ modal.innerHTML='<section class="sl-apple-detail-sheet" role="dialog" aria-modal="true"><div class="sl-apple-sheet-grabber"></div><div class="sl-apple-sheet-top"><span class="sl-apple-sheet-label">SQUISH LAB / DETAILS</span><button class="sl-apple-sheet-close" type="button" aria-label="Close">×</button></div><div class="sl-apple-sheet-content"></div></section>';
+ document.body.appendChild(modal);
+ const sheetContent=modal.querySelector('.sl-apple-sheet-content');
+ let activeNode=null,homeParent=null,homeNext=null,focusBack=null;
+ const close=()=>{
+  if(!activeNode)return;
+  homeParent.insertBefore(activeNode,homeNext&&homeNext.parentNode===homeParent?homeNext:null);
+  activeNode.style.display='none';
+  activeNode=null;homeParent=null;homeNext=null;
+  modal.classList.remove('open');document.body.style.overflow='';
+  sheetContent.replaceChildren();
+  focusBack?.focus?.({preventScroll:true});
+ };
+ modal.querySelector('.sl-apple-sheet-close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+ const open=(node,label,button)=>{
+  if(activeNode)close();
+  focusBack=button||document.activeElement;
+  homeParent=node.parentNode;homeNext=node.nextSibling;activeNode=node;
+  node.style.display='block';sheetContent.appendChild(node);
+  modal.querySelector('.sl-apple-sheet-label').textContent='SQUISH LAB / '+label;
+  modal.classList.add('open');document.body.style.overflow='hidden';
+ };
+ function makeRail(parent,label,entries,kind){
+  const section=document.createElement('section');section.className='sl-apple-card-section';
+  const cap=document.createElement('div');cap.className='sl-apple-section-label';cap.textContent=label;section.appendChild(cap);
+  const rail=document.createElement('div');rail.className='sl-apple-rail';
+  entries.forEach((entry,i)=>{
+   const card=document.createElement('button');card.type='button';card.className='sl-apple-card';card.dataset.tone=['warm','sage','gray','dark'][i%4];
+   const eyebrow=document.createElement('span');eyebrow.className='eyebrow';eyebrow.textContent=entry.kicker;
+   const title=document.createElement('h3');title.textContent=entry.title;
+   const desc=document.createElement('p');desc.textContent=entry.desc;
+   const art=document.createElement('div');art.className='art';
+   art.innerHTML='<span class="art-number">'+(entry.number||String(i+1).padStart(2,'0'))+'</span>';
+   const pill=document.createElement('span');pill.className='open-pill';pill.textContent='›';
+   card.append(eyebrow,title,desc,art,pill);
+   card.addEventListener('click',()=>open(entry.node,entry.kicker,card));
+   rail.appendChild(card);
+  });
+  section.appendChild(rail);
+  const controls=document.createElement('div');controls.className='sl-apple-rail-controls';
+  const prev=document.createElement('button');prev.type='button';prev.textContent='‹';prev.setAttribute('aria-label','Previous');
+  const next=document.createElement('button');next.type='button';next.textContent='›';next.setAttribute('aria-label','Next');
+  const update=()=>{prev.disabled=rail.scrollLeft<4;next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4};
+  prev.addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.82,behavior:'smooth'}));
+  next.addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.82,behavior:'smooth'}));
+  rail.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
+  controls.append(prev,next);section.appendChild(controls);parent.appendChild(section);
+  requestAnimationFrame(update);
+ }
+ if(brand){
+  const hubHead=brand.querySelector(':scope > .section-head');
+  const featureNodes=[...brand.querySelectorAll(':scope > .sl-feature-block')];
+  const metadata={
+   'sl-drop':['01 / UPCOMING DROP','新品，即將登場。','查看新品日期、倒數資訊與上架安排。'],
+   'sl-archive':['02 / WORKS RECORD','作品檔案館','瀏覽不同系列的作品紀錄與設計細節。'],
+   'sl-journal':['03 / STUDIO JOURNAL','實驗室日誌','了解材料選擇、手感測試與手作過程。'],
+   'sl-care':['04 / CARE GUIDE','捏捏保養指南','查看日常清潔、收納及保養方式。'],
+   'sl-community':['05 / COMMUNITY','買家靈感牆','分享收藏、拍照佈置與作品靈感。'],
+   'sl-custom':['06 / CUSTOM REQUEST','私人訂製・許願池','提交想要的主題、配色與尺寸構想。'],
+   'sl-membership':['07 / SQUISH CLUB','會員集點','查看目前點數、每日簽到及兌換申請。']
+  };
+  featureNodes.forEach(n=>n.style.display='none');
+  const nav=brand.querySelector(':scope > .sl-feature-nav');if(nav)nav.style.display='none';
+  const entries=featureNodes.map(node=>{
+   const m=metadata[node.id]||['SQUISH LAB','探索更多','查看詳細內容。'];
+   const title=node.querySelector('h2,h3')?.textContent.trim()||m[1];
+   const desc=node.querySelector('p')?.textContent.trim()||m[2];
+   return {node,kicker:m[0],title,desc,number:m[0].slice(0,2)};
+  });
+  if(hubHead)makeRail(brand,'EXPLORE THE STUDIO',entries,'brand');
+ }
+ if(guide){
+  const head=guide.querySelector(':scope > .section-head');
+  const offerCards=[...guide.querySelectorAll('.sl-offer-card')];
+  const notices=[...guide.querySelectorAll('.notice-list .notice')];
+  const offerMeta=[
+   ['01 / MEMBER OFFER','滿 RM15，自選一件贈品。','商品小計達標後，可選一件符合資格的贈品。'],
+   ['02 / PACKAGING','讓每份作品，都有合適的包裝。','普通包裝免費，亦可選擇禮盒包裝。'],
+   ['03 / LOCAL DELIVERY','詩巫本地 Grab，滿 RM39 免派送費。','了解本地派送的適用範圍與免運門檻。']
+  ];
+  offerCards.forEach(n=>n.style.display='none');
+  const offerEntries=offerCards.map((node,i)=>({node,kicker:offerMeta[i]?.[0]||'MEMBER OFFER',title:offerMeta[i]?.[1]||'選購優惠',desc:offerMeta[i]?.[2]||'',number:String(i+1).padStart(2,'0')}));
+  makeRail(guide,'SQUISH LAB / MEMBER OFFERS',offerEntries,'guide-offers');
+  notices.forEach(n=>n.style.display='none');
+  const noticeEntries=notices.map((node,i)=>({
+   node,kicker:'PURCHASE GUIDE / '+String(i+1).padStart(2,'0'),
+   title:node.querySelector('h3')?.textContent.trim()||'購買須知',
+   desc:node.querySelector('p')?.textContent.trim()||'點擊查看完整說明。',
+   number:String(i+1).padStart(2,'0')
+  }));
+  makeRail(guide,'BEFORE YOU ORDER',noticeEntries,'guide-details');
+ }
+})();
+</script>
+
+<style id="sl-apple-card-final">
+:root{--sl-apple-bg:#f5f5f7;--sl-apple-ink:#1d1d1f;--sl-apple-muted:#6e6e73}
+.sl-detail-vault{display:none!important}
+#sl-page-brand,#sl-page-guide{background:var(--sl-apple-bg)!important;color:var(--sl-apple-ink)!important;padding:42px 0 54px!important;overflow:hidden!important}
+#brand,#guide{background:transparent!important}
+#sl-page-brand .section-head,#sl-page-guide .section-head{display:block!important;padding:0 28px!important;margin:0 0 28px!important;border:0!important}
+#sl-page-brand .section-head h2,#sl-page-guide .section-head h2{font-size:clamp(32px,8vw,46px)!important;line-height:1.08!important;letter-spacing:-.045em!important;font-weight:650!important;color:#1d1d1f!important;max-width:620px!important}
+#sl-page-brand .section-head p,#sl-page-guide .section-head p{display:block!important;max-width:620px!important;margin:14px 0 0!important;font-size:15px!important;line-height:1.5!important;color:#424245!important}
+.sl-apple-card-section{display:block!important;width:100%!important;margin:34px 0 46px!important}
+.sl-apple-section-label{padding:0 28px;margin:0 0 16px;font-size:12px;font-weight:600;letter-spacing:.11em;color:#6e6e73;text-transform:uppercase}
+.sl-apple-rail{display:flex!important;gap:18px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0 28px 12px!important;scroll-snap-type:x mandatory!important;scroll-padding-left:28px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important}
+.sl-apple-rail::-webkit-scrollbar{display:none!important}
+.sl-apple-card{position:relative!important;flex:0 0 min(78vw,500px)!important;width:min(78vw,500px)!important;min-width:min(78vw,500px)!important;min-height:470px!important;max-height:560px!important;box-sizing:border-box!important;scroll-snap-align:start!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;padding:32px 28px 26px!important;border:0!important;border-radius:34px!important;background:#fff!important;color:#1d1d1f!important;box-shadow:none!important;overflow:hidden!important;cursor:pointer!important;white-space:normal!important}
+.sl-apple-card:active{transform:scale(.985)}
+.sl-apple-card .eyebrow{font-size:13px!important;letter-spacing:.01em!important;font-weight:600!important;color:#6e6e73!important;margin:0 0 20px!important}
+.sl-apple-card h3{font-size:clamp(25px,6.2vw,35px)!important;line-height:1.12!important;letter-spacing:-.035em!important;font-weight:650!important;color:#1d1d1f!important;margin:0 0 15px!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.sl-apple-card p{font-size:16px!important;line-height:1.42!important;color:#424245!important;margin:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.sl-apple-card .art{margin:auto auto 0!important;min-height:130px!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#dfe7df!important}
+.sl-apple-card .art-number{font-size:clamp(90px,22vw,140px)!important;line-height:.9!important;color:#dce5dc!important;font-weight:650!important;letter-spacing:-.08em!important}
+.sl-apple-card .open-pill{position:absolute!important;right:24px!important;bottom:24px!important;width:48px!important;height:48px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#f0f0f2!important;color:#6e6e73!important;font-size:30px!important;line-height:1!important}
+.sl-apple-card[data-tone="sage"]{background:#e8eee8!important}
+.sl-apple-card[data-tone="dark"]{background:#1d3528!important;color:#fff!important}
+.sl-apple-card[data-tone="dark"] :is(.eyebrow,h3,p){color:#fff!important}
+.sl-apple-card[data-tone="dark"] p{opacity:.86}
+.sl-apple-card[data-tone="gray"]{background:#ececf0!important}
+.sl-apple-rail-controls{display:flex!important;justify-content:flex-end!important;gap:12px!important;padding:18px 28px 0!important}
+.sl-apple-rail-controls button{width:48px!important;height:48px!important;border:0!important;border-radius:50%!important;background:#e8e8ed!important;color:#6e6e73!important;font-size:27px!important;display:grid!important;place-items:center!important}
+.sl-apple-rail-controls button:disabled{opacity:.35!important}
+.sl-apple-detail-backdrop{position:fixed!important;inset:0!important;z-index:99999!important;display:none!important;align-items:flex-end!important;justify-content:center!important;padding:0!important;background:rgba(0,0,0,.34)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+.sl-apple-detail-backdrop.open{display:flex!important;animation:slAppleFade .18s ease-out}
+.sl-apple-detail-sheet{width:min(720px,100%)!important;max-height:min(86dvh,820px)!important;overflow:auto!important;background:#fff!important;border-radius:28px 28px 0 0!important;padding:12px 24px calc(28px + env(safe-area-inset-bottom))!important;box-shadow:0 -12px 60px rgba(0,0,0,.15)!important;animation:slAppleUp .38s cubic-bezier(.22,1,.36,1) both}
+.sl-apple-sheet-grabber{width:38px;height:5px;border-radius:5px;background:#d2d2d7;margin:0 auto 18px}
+.sl-apple-sheet-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.sl-apple-sheet-label{font-size:11px;letter-spacing:.1em;color:#6e6e73}
+.sl-apple-sheet-close{border:0;border-radius:50%;width:36px;height:36px;background:#f2f2f4;color:#1d1d1f;font-size:22px}
+.sl-apple-sheet-content{color:#1d1d1f}
+.sl-apple-sheet-content .sl-detail-source{display:block!important;visibility:visible!important;opacity:1!important;position:static!important}
+.sl-apple-sheet-content :is(h1,h2,h3,h4){color:#1d1d1f!important;font-size:24px!important;line-height:1.18!important}
+.sl-apple-sheet-content :is(p,li,label,small){color:#424245!important;opacity:1!important;font-size:14px!important;line-height:1.65!important}
+.sl-apple-sheet-content :is(input,textarea,select){max-width:100%!important;font-size:16px!important}
+.sl-apple-sheet-content .sl-journal-grid,.sl-apple-sheet-content .sl-care-grid{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+.sl-apple-sheet-content .sl-journal-grid article,.sl-apple-sheet-content .sl-care-grid article{background:#f5f5f7!important;border:0!important;border-radius:18px!important;padding:18px!important}
+@keyframes slAppleFade{from{opacity:0}to{opacity:1}}
+@keyframes slAppleUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+ #sl-page-brand,#sl-page-guide{padding-top:34px!important}
+ #sl-page-brand .section-head,#sl-page-guide .section-head{padding:0 28px!important;margin-bottom:28px!important}
+ .sl-apple-card{min-height:470px!important;max-height:540px!important;padding:30px 26px 26px!important;border-radius:32px!important}
+ .sl-apple-rail{gap:16px!important;padding-left:28px!important;padding-right:28px!important}
+ .sl-apple-detail-sheet{padding-left:20px!important;padding-right:20px!important}
+}
+</style>
+
+<script id="sl-apple-card-final-runtime">
+(()=>{
+ const modal=document.createElement('div');
+ modal.className='sl-apple-detail-backdrop';
+ modal.innerHTML='<section class="sl-apple-detail-sheet" role="dialog" aria-modal="true" aria-label="詳細內容"><div class="sl-apple-sheet-grabber"></div><div class="sl-apple-sheet-top"><span class="sl-apple-sheet-label">SQUISH LAB / DETAILS</span><button class="sl-apple-sheet-close" type="button" aria-label="關閉">×</button></div><div class="sl-apple-sheet-content"></div></section>';
+ document.body.appendChild(modal);
+ const content=modal.querySelector('.sl-apple-sheet-content');
+ let active=null,parent=null,next=null,focusBack=null;
+ function close(){
+  if(!active)return;
+  parent.insertBefore(active,next&&next.parentNode===parent?next:null);
+  active.hidden=true;
+  active=null;parent=null;next=null;
+  modal.classList.remove('open');document.body.style.overflow='';
+  content.replaceChildren();focusBack?.focus?.({preventScroll:true});
+ }
+ function open(id,button){
+  const node=document.getElementById(id);if(!node)return;
+  if(active)close();
+  focusBack=button;parent=node.parentNode;next=node.nextSibling;active=node;
+  node.hidden=false;content.appendChild(node);
+  const card=button.closest('.sl-apple-card');
+  modal.querySelector('.sl-apple-sheet-label').textContent='SQUISH LAB / '+(card?.querySelector('.eyebrow')?.textContent||'DETAILS');
+  modal.classList.add('open');document.body.style.overflow='hidden';
+  modal.querySelector('.sl-apple-sheet-close').focus({preventScroll:true});
+ }
+ modal.querySelector('.sl-apple-sheet-close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+ document.querySelectorAll('.sl-apple-card[data-detail-id]').forEach(card=>card.addEventListener('click',()=>open(card.dataset.detailId,card)));
+ document.querySelectorAll('.sl-apple-rail-controls').forEach(controls=>{
+  const rail=document.getElementById(controls.dataset.controlsFor),prev=controls.querySelector('[data-dir="prev"]'),nextBtn=controls.querySelector('[data-dir="next"]');
+  if(!rail)return;
+  const step=()=>Math.max(rail.clientWidth*.82,240);
+  prev.addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
+  nextBtn.addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
+  const update=()=>{prev.disabled=rail.scrollLeft<4;nextBtn.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4};
+  rail.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
+  window.addEventListener('resize',update);requestAnimationFrame(update);
+ });
+})();
+</script>
+</body></html>
 <style id="sl-final-contrast-system">
 /* SQUISH LAB — final readable contrast pass. Every surface gets a deliberate text tone. */
 :root{
