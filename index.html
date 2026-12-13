@@ -2232,7 +2232,7 @@ $("#checkout-form").addEventListener("submit",e=>{
  const order={orderId:id,customer:$("#customer").value.trim(),contact:$("#contact").value.trim(),crust:(cart.find(x=>x.crust&&x.crust!=="盲盒")?.crust||"標準脆皮").replace(/^薄脆$/,"薄脆脆皮").replace(/^厚脆$/,"厚脆脆皮"),items:cart.map(x=>({name:x.name,price:x.price,qty:x.qty,level:x.level||"",crust:x.crust||"標準脆皮",colors:x.colors||"",notes:x.notes||"",isGift:!!x.isGift})),packaging:$('input[name="packaging"]:checked').value==="gift"?"禮盒包裝":"普通包裝",packagingFee:packFee(),total:subtotal()+packFee(),delivery:del,deliveryFee:d==="GRAB_LOCAL"?(subtotal()>=39?0:null):null,address:d==="SIBU_PICKUP"?"":$("#address").value.trim(),notes:$("#notes").value.trim()};
  const form=$("#order-post-form");form.action=APPS_SCRIPT_URL;form.elements.payload.value=JSON.stringify(order);
  let finished=false,iframe=$("#order-frame"),timer;
- const finish=(ok,msg,uncertain=false)=>{if(finished)return;finished=true;clearTimeout(timer);pendingOrder=false;$("#checkout-status").textContent=msg;if(ok){localStorage.removeItem("slPendingOrderId");button.disabled=false;cart=[];saveCart();renderCart();$("#order-success").hidden=false;$("#order-success").innerHTML=`<b>訂單已確認成功提交</b><p>訂單編號：<strong>${id}</strong></p><p>請保存訂單編號，稍後可在訂單查詢查看進度。訂單付款將由工作室另行聯絡確認。</p>`;$("#checkout-form").reset();setStep(1)}else if(uncertain){localStorage.setItem("slPendingOrderId",id);button.disabled=true;$("#checkout-status").textContent=msg+" 訂單編號："+id+"。為避免重複訂單，請先核對這筆訂單。"}else{localStorage.removeItem("slPendingOrderId");button.disabled=false}}; 
+ const finish=(ok,msg,uncertain=false)=>{if(finished)return;finished=true;clearTimeout(timer);pendingOrder=false;$("#checkout-status").textContent=msg;if(ok){localStorage.removeItem("slPendingOrderId");button.disabled=false;cart=[];saveCart();renderCart();$("#order-success").hidden=false;$("#order-success").innerHTML=`<b>訂單已確認成功提交</b><p>訂單編號：<strong>${id}</strong></p>`;slShowReceipt(order,id);$("#checkout-form").reset();setStep(1)}else if(uncertain){localStorage.setItem("slPendingOrderId",id);button.disabled=true;$("#checkout-status").textContent=msg+" 訂單編號："+id+"。為避免重複訂單，請先核對這筆訂單。"}else{localStorage.removeItem("slPendingOrderId");button.disabled=false}}; 
  const onLoad=()=>{if(!pendingOrder||finished)return;verifyOrder(id,data=>{if(data&&data.found&&String(data.orderId).toUpperCase()===id)finish(true,"訂單已成功寫入。");else if(data&&data.found===false)finish(false,"訂單尚未寫入，購物袋已保留，請稍後再試。");else finish(false,"暫時無法確認是否寫入。請先查看訂單系統，勿立即重複下單。",true)})};
  iframe.addEventListener("load",onLoad,{once:true});localStorage.setItem("slPendingOrderId",id);timer=setTimeout(()=>finish(false,"提交逾時。請先確認 Google Sheets 是否已有此訂單，避免重複下單。",true),25000);form.submit();
 });
@@ -3406,7 +3406,6 @@ body{padding-bottom:calc(108px + env(safe-area-inset-bottom))!important}
  color:#263D2C!important;opacity:1!important
 }
 </style>
-
 <style id="sl-visual-fixes-v7">
 /* Header logo: use the supplied brand artwork, not a generated letter tile. */
 .topbar .brandmark{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
@@ -3496,7 +3495,6 @@ body:has(#spec-modal.show),body:has(#gift-modal.show){overflow:hidden!important}
  #spec-modal #spec-add{margin-bottom:calc(8px + env(safe-area-inset-bottom))!important}
 }
 </style>
-
 <script id="sl-modal-nav-visibility-v7">
 (()=>{
  const watch=(id,cls)=>{
@@ -3505,6 +3503,138 @@ body:has(#spec-modal.show),body:has(#gift-modal.show){overflow:hidden!important}
   new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['class']});sync();
  };
  watch('spec-modal','sl-spec-open');watch('gift-modal','sl-gift-open');
+})();
+</script>
+
+<style id="sl-horizontal-product-rail-v8">
+#sl-page-shop #shop #products{display:block!important;width:100%!important;max-width:100%!important;overflow:visible!important}
+#sl-page-shop #shop #products .sl-product-series{width:100%!important;max-width:none!important;margin:26px 0 42px!important;overflow:visible!important}
+#sl-page-shop #shop #products .sl-series-heading{padding:0 20px!important}
+#sl-page-shop #shop #products .sl-product-track{
+ display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;gap:16px!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;
+ padding:4px 20px 22px!important;scroll-padding-left:20px!important;
+ scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important;
+ scrollbar-width:none!important;box-sizing:border-box!important
+}
+#sl-page-shop #shop #products .sl-product-track::-webkit-scrollbar{display:none!important}
+#sl-page-shop #shop #products .sl-product-track>.sl-product-card{
+ flex:0 0 min(82vw,390px)!important;width:min(82vw,390px)!important;max-width:none!important;min-width:0!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ scroll-snap-align:start!important;scroll-snap-stop:always!important;
+ padding:14px!important;border-radius:24px!important;background:#fff!important;
+ border:1px solid rgba(38,61,44,.12)!important;box-shadow:0 12px 34px rgba(38,61,44,.07)!important;
+ box-sizing:border-box!important;overflow:hidden!important
+}
+#sl-page-shop #shop .sl-product-card .product-image{aspect-ratio:1/1!important;width:100%!important;height:auto!important;flex:none!important;border-radius:17px!important;background:#edf2ec!important}
+#sl-page-shop #shop .sl-product-card .product-name{font-size:17px!important;line-height:1.35!important;font-weight:600!important;color:#263D2C!important}
+#sl-page-shop #shop .sl-product-card .product-description{font-size:13px!important;line-height:1.65!important;color:#405844!important}
+#sl-page-shop #shop .sl-product-card .price{font-size:18px!important;color:#344C3B!important}
+#sl-page-shop #shop .sl-product-card .product-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:auto!important}
+#sl-page-shop #shop .sl-product-card .product-actions button{min-height:46px!important;border-radius:999px!important;font-size:12px!important}
+@media(min-width:760px){
+ #sl-page-shop #shop #products .sl-product-track>.sl-product-card{flex-basis:min(38vw,420px)!important;width:min(38vw,420px)!important}
+}
+</style>
+
+<div class="sl-receipt-backdrop" hidden="" id="sl-receipt-modal" role="presentation">
+<section aria-labelledby="sl-receipt-title" aria-modal="true" class="sl-receipt-dialog" role="dialog">
+<button aria-label="關閉" class="sl-receipt-close" id="sl-receipt-close" type="button">×</button>
+<div class="sl-receipt-kicker">SQUISH LAB / ORDER RECEIPT</div>
+<h2 id="sl-receipt-title">訂單已成功提交</h2>
+<p class="sl-receipt-caption">請保存這張收據，並保留訂單編號以便查詢。</p>
+<div class="sl-receipt-paper" id="sl-receipt-paper"></div>
+<div class="sl-receipt-actions">
+<button id="sl-receipt-save" type="button">保存收據圖片</button>
+<button id="sl-receipt-copy" type="button">複製訂單編號</button>
+<a href="https://www.instagram.com/squishlab.my/" rel="noopener" target="_blank">Instagram 客服 ↗</a>
+</div>
+<p aria-live="polite" class="sl-receipt-feedback" id="sl-receipt-feedback"></p>
+</section>
+</div>
+
+<style id="sl-receipt-styles-v8">
+.sl-receipt-backdrop{position:fixed;inset:0;z-index:50000;background:rgba(20,32,24,.48);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.sl-receipt-backdrop[hidden]{display:none!important}
+.sl-receipt-dialog{position:relative;width:min(620px,100%);max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:#f7f9f5;color:#263d2c;border-radius:28px 28px 0 0;padding:30px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -18px 60px rgba(0,0,0,.2)}
+.sl-receipt-close{position:absolute;right:18px;top:18px;width:38px;height:38px;border:1px solid #d5ded4;border-radius:50%;background:#fff;color:#263d2c;font-size:24px}
+.sl-receipt-kicker{font-size:10px;letter-spacing:.22em;color:#526d57;font-weight:700}
+.sl-receipt-dialog h2{font-size:25px;line-height:1.25;margin:12px 44px 8px 0;color:#263d2c}
+.sl-receipt-caption{font-size:13px;line-height:1.6;color:#536b58;margin:0 0 18px}
+.sl-receipt-paper{background:#fff;border:1px solid #dce4da;border-radius:18px;padding:22px 18px;color:#263d2c;box-shadow:0 8px 25px rgba(40,60,43,.06)}
+.sl-receipt-paper .receipt-brand{font-size:11px;letter-spacing:.22em;color:#526d57}
+.sl-receipt-paper .receipt-number{font-size:20px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere;margin:12px 0}
+.sl-receipt-paper .receipt-rule{border:0;border-top:1px dashed #cbd7c9;margin:16px 0}
+.sl-receipt-paper .receipt-line{display:flex;justify-content:space-between;gap:14px;font-size:12px;line-height:1.65;margin:7px 0}
+.sl-receipt-paper .receipt-line b{text-align:right;overflow-wrap:anywhere}
+.sl-receipt-paper .receipt-total{font-size:17px;font-weight:700}
+.sl-receipt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.sl-receipt-actions button,.sl-receipt-actions a{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border:1px solid #d5ded4;border-radius:999px;background:#fff;color:#263d2c;font:600 12px inherit;padding:10px}
+.sl-receipt-actions a{grid-column:1/-1;background:#294532;color:#fff;border-color:#294532}
+.sl-receipt-feedback{min-height:20px;font-size:12px;color:#526d57;margin:10px 0 0}
+body.sl-receipt-open{overflow:hidden!important}
+@media(min-width:700px){.sl-receipt-backdrop{align-items:center;padding:24px}.sl-receipt-dialog{border-radius:28px;max-height:88dvh}}
+</style>
+
+<script id="sl-receipt-controller-v8">
+(()=>{
+ const $=s=>document.querySelector(s);
+ const modal=$("#sl-receipt-modal"),paper=$("#sl-receipt-paper"),feedback=$("#sl-receipt-feedback");
+ let currentId="",currentOrder=null;
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const money=n=>"RM "+Number(n||0).toFixed(2);
+ window.slShowReceipt=(order,id)=>{
+  currentId=id;currentOrder=order;
+  const rows=(order.items||[]).map(x=>`<div class="receipt-line"><span>${esc(x.name)} × ${Number(x.qty)||1}</span><b>${money((Number(x.price)||0)*(Number(x.qty)||1))}</b></div>`).join("");
+  paper.innerHTML=`<div class="receipt-brand">捏物研室 · SQUISH LAB</div><div style="font-size:10px;letter-spacing:.16em;margin-top:5px">ORDER CONFIRMATION</div><div class="receipt-number">${esc(id)}</div><div class="receipt-line"><span>顧客</span><b>${esc(order.customer)}</b></div><div class="receipt-line"><span>取貨方式</span><b>${esc(order.delivery)}</b></div><div class="receipt-line"><span>包裝</span><b>${esc(order.packaging)}</b></div><hr class="receipt-rule">${rows}<hr class="receipt-rule"><div class="receipt-line"><span>商品及包裝合計</span><b>${money(order.total)}</b></div><div class="receipt-line receipt-total"><span>應付總額*</span><b>${money(order.total)}</b></div><hr class="receipt-rule"><div style="font-size:11px;line-height:1.7;color:#526d57">* 郵寄費用或尚未確認的派送費，將由工作室另行聯絡確認。此收據為訂單提交紀錄，並非付款證明。</div><div style="font-size:10px;letter-spacing:.14em;margin-top:18px;color:#526d57">INDEPENDENT OBJECT STUDIO · SIBU, MALAYSIA</div>`;
+  feedback.textContent="";
+  modal.hidden=false;document.body.classList.add("sl-receipt-open");
+ };
+ const close=()=>{modal.hidden=true;document.body.classList.remove("sl-receipt-open")};
+ $("#sl-receipt-close").addEventListener("click",close);
+ modal.addEventListener("click",e=>{if(e.target===modal)close()});
+ $("#sl-receipt-copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(currentId);feedback.textContent="訂單編號已複製。"}
+  catch(e){const t=document.createElement("textarea");t.value=currentId;document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();feedback.textContent=ok?"訂單編號已複製。":"複製失敗，請手動選取訂單編號。"}
+ });
+ const drawReceipt=()=>{
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),w=900,pad=64,lineH=48;
+  const items=currentOrder.items||[],height=650+items.length*lineH;
+  canvas.width=w;canvas.height=height;
+  ctx.fillStyle="#f7f9f5";ctx.fillRect(0,0,w,height);
+  ctx.fillStyle="#ffffff";ctx.strokeStyle="#dce4da";ctx.lineWidth=2;
+  ctx.beginPath();ctx.roundRect(24,24,w-48,height-48,28);ctx.fill();ctx.stroke();
+  let y=95;ctx.fillStyle="#526d57";ctx.font="600 24px Arial";ctx.fillText("SQUISH LAB  /  捏物研室",pad,y);y+=58;
+  ctx.fillStyle="#263d2c";ctx.font="700 42px Arial";ctx.fillText("ORDER RECEIPT",pad,y);y+=62;
+  ctx.font="700 34px Arial";ctx.fillText(currentId,pad,y);y+=58;
+  ctx.strokeStyle="#cbd7c9";ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke();ctx.setLineDash([]);y+=45;
+  ctx.font="26px Arial";ctx.fillStyle="#263d2c";
+  const line=(a,b)=>{ctx.textAlign="left";ctx.fillText(a,pad,y);ctx.textAlign="right";ctx.fillText(b,w-pad,y);ctx.textAlign="left";y+=lineH};
+  line("Customer",String(currentOrder.customer||""));
+  line("Delivery",String(currentOrder.delivery||""));
+  line("Packaging",String(currentOrder.packaging||""));
+  y+=14;items.forEach(x=>line(`${x.name} × ${x.qty}`,money(x.price*x.qty)));
+  y+=10;ctx.strokeStyle="#cbd7c9";ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke();ctx.setLineDash([]);y+=48;
+  ctx.font="700 32px Arial";line("ORDER TOTAL",money(currentOrder.total));
+  y+=18;ctx.fillStyle="#526d57";ctx.font="20px Arial";
+  ["* Postage / unconfirmed delivery fees will be confirmed separately.",
+   "This receipt confirms order submission; it is not proof of payment.",
+   "INDEPENDENT OBJECT STUDIO · SIBU, MALAYSIA"].forEach(t=>{ctx.fillText(t,pad,y);y+=34});
+  return canvas;
+ };
+ $("#sl-receipt-save").addEventListener("click",async()=>{
+  const canvas=drawReceipt();
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob){feedback.textContent="收據圖片產生失敗，請重試。";return}
+  const file=new File([blob],`SQUISH-LAB-${currentId}.png`,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+   try{await navigator.share({files:[file],title:"SQUISH LAB 訂單收據"});feedback.textContent="已開啟分享選單，可選擇「儲存影像」加入相簿。";return}
+   catch(e){if(e.name==="AbortError")return}
+  }
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  feedback.textContent="收據圖片已下載；若使用 iPhone，請在分享選單或檔案中儲存至照片。";
+ });
 })();
 </script>
 </body></html>
