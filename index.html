@@ -4233,6 +4233,148 @@ body.sl-pearl-theme .topbar{background:rgba(255,249,237,.93)!important;transitio
  .sl-finish-toggle.is-pearl .sl-finish-thumb{transform:translateX(58px)!important}
 }
 </style>
+
+<style id="sl-product-editorial-rail-and-textured-palette-v18">
+/* Product cards: one large horizontal editorial card, with the next card visibly peeking in. */
+#shop #products .sl-product-series{width:100%!important;max-width:100%!important;overflow:visible!important}
+#shop #products .sl-product-track{
+ display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;
+ gap:16px!important;width:100%!important;max-width:100%!important;
+ padding:8px 0 24px 18px!important;margin:0!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ scroll-snap-type:x mandatory!important;scroll-padding-left:18px!important;
+ -webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;
+}
+#shop #products .sl-product-track::-webkit-scrollbar{display:none!important}
+#shop #products .sl-product-track>.sl-product-card{
+ box-sizing:border-box!important;display:flex!important;flex:0 0 84vw!important;
+ width:84vw!important;min-width:0!important;max-width:420px!important;
+ height:auto!important;min-height:0!important;flex-direction:column!important;
+ padding:14px!important;margin:0!important;border-radius:38px!important;
+ overflow:hidden!important;scroll-snap-align:start!important;scroll-snap-stop:always!important;
+ background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(250,250,246,.94))!important;
+ border:1px solid rgba(255,255,255,.98)!important;
+ box-shadow:0 16px 42px rgba(43,62,46,.09),inset 0 1px 0 #fff!important;
+}
+#shop #products .sl-product-card .product-image{
+ width:100%!important;aspect-ratio:1.12/1!important;height:auto!important;flex:none!important;
+ border-radius:29px!important;overflow:hidden!important;
+}
+#shop #products .sl-product-card .product-image img{width:100%!important;height:100%!important;object-fit:cover!important}
+#shop #products .sl-product-card .product-name{font-size:clamp(17px,4.4vw,21px)!important;line-height:1.3!important}
+#shop #products .sl-product-card .product-description{font-size:15px!important;line-height:1.65!important}
+#shop #products .sl-product-card .product-actions{display:flex!important;gap:10px!important}
+#shop #products .sl-product-card .product-actions>*{flex:1 1 0!important;min-width:0!important}
+@media(min-width:760px){
+ #shop #products .sl-product-track{padding-right:18px!important}
+ #shop #products .sl-product-track>.sl-product-card{flex-basis:min(620px,68vw)!important;width:min(620px,68vw)!important}
+}
+
+/* Deep, layered sage finish with slow-moving pearlescent bands and a restrained tactile grain. */
+html{--sl-palette-shift:4.8s cubic-bezier(.22,1,.36,1)!important}
+body{
+ position:relative!important;
+ background-color:#c9ddc8!important;
+ background-image:
+  radial-gradient(ellipse at 16% 10%,rgba(255,255,247,.96) 0%,rgba(255,255,247,0) 35%),
+  radial-gradient(ellipse at 88% 18%,rgba(139,177,143,.76) 0%,rgba(139,177,143,0) 43%),
+  radial-gradient(ellipse at 24% 76%,rgba(224,239,215,.88) 0%,rgba(224,239,215,0) 43%),
+  radial-gradient(ellipse at 86% 88%,rgba(119,157,126,.54) 0%,rgba(119,157,126,0) 40%),
+  linear-gradient(128deg,#eaf3e5 0%,#c7ddc7 32%,#a9c9ae 58%,#e0ecd9 82%,#b5cfb7 100%)!important;
+ background-size:180% 180%!important;background-position:0% 50%!important;
+ transition:background-position var(--sl-palette-shift),background-color var(--sl-palette-shift),color 2.4s ease!important;
+}
+body::before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ opacity:.19;
+ background-image:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0px,rgba(255,255,255,.12) 1px,transparent 1px,transparent 4px),
+  repeating-linear-gradient(90deg,rgba(67,91,68,.055) 0px,rgba(67,91,68,.055) 1px,transparent 1px,transparent 5px),
+  radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(255,255,255,.2) 100%);
+ mix-blend-mode:soft-light;
+}
+body.sl-pearl-theme{
+ background-color:#f1e9dc!important;
+ background-image:
+  radial-gradient(ellipse at 14% 8%,rgba(255,255,255,.99) 0%,rgba(255,255,255,0) 36%),
+  radial-gradient(ellipse at 88% 18%,rgba(223,202,169,.78) 0%,rgba(223,202,169,0) 43%),
+  radial-gradient(ellipse at 22% 78%,rgba(255,249,232,.9) 0%,rgba(255,249,232,0) 43%),
+  radial-gradient(ellipse at 86% 88%,rgba(190,174,148,.52) 0%,rgba(190,174,148,0) 40%),
+  linear-gradient(128deg,#fffdf7 0%,#eee4d5 32%,#dfd0ba 58%,#fbf4e8 82%,#e5d9c7 100%)!important;
+ background-position:100% 50%!important;
+}
+body.sl-pearl-theme::before{opacity:.25;mix-blend-mode:multiply}
+body .topbar,body .bottom-nav{transition:background 4.8s cubic-bezier(.22,1,.36,1),border-color 4.8s ease,box-shadow 4.8s ease!important}
+body.sl-pearl-theme .topbar{background:rgba(255,250,239,.92)!important}
+body:not(.sl-pearl-theme) .topbar{background:rgba(207,227,205,.93)!important}
+
+/* Let the palette slider travel slowly and visibly through the enlarged island capsule. */
+.sl-finish-toggle{
+ width:132px!important;min-width:132px!important;height:62px!important;min-height:62px!important;
+ border-radius:999px!important;
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.98),inset 0 -2px 4px rgba(67,83,68,.12),0 10px 28px rgba(45,66,48,.16)!important;
+ transition:background 4.8s cubic-bezier(.22,1,.36,1),border-color 4.8s ease,box-shadow 4.8s ease!important;
+}
+.sl-finish-toggle .sl-finish-thumb{
+ width:50px!important;height:50px!important;left:5px!important;top:5px!important;
+ transition:transform 1.65s cubic-bezier(.22,1,.36,1),background 2.6s ease,box-shadow 2.6s ease!important;
+}
+.sl-finish-toggle.is-pearl .sl-finish-thumb{transform:translateX(72px)!important}
+@media(max-width:560px){
+ .sl-finish-toggle{width:126px!important;min-width:126px!important;height:60px!important;min-height:60px!important}
+ .sl-finish-toggle .sl-finish-thumb{width:48px!important;height:48px!important}
+ .sl-finish-toggle.is-pearl .sl-finish-thumb{transform:translateX(66px)!important}
+}
+</style>
+
+<style id="sl-soft-rounded-header-v19">
+/* Header: remove the hard rectangular band; make the entire top assembly softly rounded. */
+.topbar{
+ height:auto!important;
+ margin:12px 14px 0!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ border-radius:34px!important;
+ overflow:hidden!important;
+ background:rgba(222,237,220,.76)!important;
+ box-shadow:0 12px 34px rgba(48,68,50,.09),inset 0 1px 0 rgba(255,255,255,.96)!important;
+}
+.topbar-inner{
+ min-height:82px!important;height:auto!important;
+ padding:9px 14px!important;gap:12px!important;
+}
+.brandmark{min-width:0!important;gap:12px!important}
+.brandmark img{
+ width:58px!important;height:58px!important;
+ border-radius:17px!important;overflow:hidden!important;
+ object-fit:cover!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ box-shadow:0 3px 12px rgba(43,60,45,.08)!important;
+}
+.brandmark strong{font-size:14px!important;letter-spacing:.15em!important}
+.brandmark small{font-size:9px!important;letter-spacing:.18em!important}
+.head-actions{gap:10px!important}
+.bag-shortcut{
+ border-radius:999px!important;
+ border:1px solid rgba(255,255,255,.96)!important;
+ background:rgba(255,255,255,.72)!important;
+ box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(42,58,44,.06)!important;
+}
+.sl-finish-toggle{
+ border-radius:999px!important;
+ border:1px solid rgba(255,255,255,.98)!important;
+ overflow:hidden!important;
+}
+@media(max-width:760px){
+ .topbar{margin:8px 10px 0!important;border-radius:30px!important}
+ .topbar-inner{min-height:76px!important;padding:8px 11px!important;gap:8px!important}
+ .brandmark{gap:9px!important}
+ .brandmark img{width:52px!important;height:52px!important;border-radius:15px!important}
+ .brandmark strong{font-size:13px!important}
+ .brandmark small{font-size:8px!important;letter-spacing:.14em!important}
+ .head-actions{gap:7px!important}
+ .bag-shortcut{padding:9px 12px!important}
+}
+</style>
 </body></html>
 <style id="sl-final-contrast-system">
 /* SQUISH LAB — final readable contrast pass. Every surface gets a deliberate text tone. */
